@@ -2,7 +2,7 @@
 //   className={buttonClass('primary')}
 export type ButtonVariant = 'primary' | 'secondary';
 export type ButtonSize = 'md' | 'sm';
-/** 'hero' matches the home hero, whose dark theme uses the og-image's night palette. */
+/** 'hero' matches the home hero, whose dark theme uses the share card's night palette. */
 export type ButtonSurface = 'page' | 'hero';
 
 const base =

@@ -57,7 +57,7 @@ export const BlogPostDetail: React.FC<BlogPostDetailProps> = ({ data }) => {
       </header>
 
       <div
-        className="prose prose-stone dark:prose-invert prose-lg max-w-none prose-headings:font-serif prose-headings:font-semibold prose-a:text-accent-700 dark:prose-a:text-accent-400 prose-code:[overflow-wrap:anywhere] prose-custom"
+        className="prose prose-warm dark:prose-invert prose-lg max-w-none prose-headings:font-serif prose-headings:font-semibold prose-a:text-accent-700 dark:prose-a:text-accent-400 prose-code:[overflow-wrap:anywhere] prose-custom"
         dangerouslySetInnerHTML={{ __html: post.content }}
       />
 

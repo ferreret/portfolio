@@ -9,7 +9,7 @@ interface ProjectShotProps {
   className?: string;
 }
 
-/** One frame for every capture, whatever the app looks like: an amber-lit panel
+/** One frame for every capture, whatever the app looks like: a dotted panel
  *  with the screenshot in a window (see .project-cover / .project-shot in styles.css). */
 export const ProjectShot: React.FC<ProjectShotProps> = ({ src, alt = '', variant, className = '' }) => {
   const card = variant === 'card';

@@ -39,7 +39,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ data, language }) => {
 
   return (
     <div>
-      {/* Hero: the og-image made page. Follows the theme — its night palette in dark,
+      {/* Hero: the share card made page. Follows the theme — its night palette in dark,
           the page surface in light. mt-16 keeps it clear of the fixed header. */}
       <section className="mt-16 py-16 md:py-28 dark:bg-night-950 overflow-hidden transition-colors duration-300">
         <div className="max-w-6xl mx-auto px-6 lg:px-8">
@@ -51,7 +51,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ data, language }) => {
 
               <h1 className="font-serif serif-hero text-[clamp(2.6rem,4.6vw,4rem)] text-balance font-semibold leading-[1.06] text-warm-900 dark:text-cream-100">
                 {data.ui.heroTitlePrefix}
-                <span className="text-accent-600 dark:text-gold-400">{data.ui.heroTitleHighlight}</span>
+                <span className="text-accent-600 dark:text-mint-400">{data.ui.heroTitleHighlight}</span>
                 {data.ui.heroTitleSuffix}
               </h1>
 
@@ -72,11 +72,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ data, language }) => {
                 </Link>
               </div>
 
-              <div className="inline-flex items-center gap-2 text-sm text-accent-700 dark:text-gold-400 font-medium">
-                <span className="relative flex h-2 w-2" aria-hidden="true">
-                  <span className="animate-soft-ping absolute inline-flex h-full w-full rounded-full bg-accent-500 dark:bg-gold-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-600 dark:bg-gold-400"></span>
-                </span>
+              <div className="inline-flex items-center gap-2 text-sm text-accent-700 dark:text-mint-400 font-medium">
+                <span className="rounded-full h-2 w-2 bg-accent-600 dark:bg-mint-400" aria-hidden="true" />
                 {data.ui.available}
               </div>
             </div>
