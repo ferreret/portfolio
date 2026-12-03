@@ -293,17 +293,6 @@
   animation: fadeIn 0.4s ease-in-out;
 }
 
-/* Subtle pulse for availability dot */
-@keyframes soft-ping {
-  0% { transform: scale(1); opacity: 0.8; }
-  70% { transform: scale(2); opacity: 0; }
-  100% { transform: scale(2); opacity: 0; }
-}
-
-.animate-soft-ping {
-  animation: soft-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
@@ -314,12 +303,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #a8a29e; /* warm-400 */
+  background: #a0a99c; /* warm-400 */
   border-radius: 4px;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: #57534e; /* warm-600 */
+  background: #555e52; /* warm-600 */
 }
 
 /* Native controls and scrollbars follow the theme (Firefox, form controls) */
@@ -349,27 +338,24 @@
   font-size: 3.6em;
   line-height: 0.85;
   padding: 0.08em 0.12em 0 0;
-  color: #d97706; /* accent-600 */
+  color: #337a59; /* accent-600 */
 }
 
 .dark .drop-cap::first-letter {
-  color: #fbbf24; /* accent-400 */
+  color: #66ad87; /* accent-400 */
 }
 
-/* Home hero: the portrait is the central node of the og-image's graph.
-   Tight crop on the face, warm monochrome, and a vignette so the garden recedes. */
+/* Home hero: the portrait is the central node of the share card's graph.
+   Tight crop on the face, black and white, and a vignette so the garden recedes.
+   No glow: a hairline ring outside the border. */
 .hero-portrait {
-  box-shadow: 0 0 0 10px rgba(217, 119, 6, 0.1), 0 0 60px rgba(217, 119, 6, 0.28);
-}
-
-.dark .hero-portrait {
-  box-shadow: 0 0 0 10px rgba(224, 168, 90, 0.1), 0 0 70px rgba(217, 119, 6, 0.35);
+  box-shadow: 0 0 0 1px rgba(51, 122, 89, 0.33); /* accent-600 */
 }
 
 .hero-portrait img {
   transform: scale(1.5);
   transform-origin: 49% 20%;
-  filter: grayscale(1) sepia(0.42) contrast(1.08) brightness(0.96);
+  filter: grayscale(1) contrast(1.06) brightness(0.97);
 }
 
 .hero-portrait::after {
@@ -377,48 +363,46 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 42%, transparent 46%, rgba(21, 17, 14, 0.62) 100%);
+  background: radial-gradient(circle at 50% 42%, transparent 46%, rgba(13, 18, 16, 0.62) 100%); /* night-950 */
 }
 
 /* Project covers: one frame for every screenshot, whatever the app looks like —
-   a panel with an amber glow and the capture tilted in perspective. The panel
-   follows the theme: warm paper in light, the og-image's night in dark. */
+   a dot grid and the capture in a window, facing the reader. The panel follows
+   the theme: the page's greys in light, the share card's night in dark. */
 .project-cover {
-  background: radial-gradient(22rem 14rem at 88% 6%, rgba(251, 191, 36, 0.5), transparent 66%), #f3ede2;
+  background: radial-gradient(#d0d6cd 1px, transparent 1.3px) 0 0 / 16px 16px, #f1f3f0; /* warm-300 on warm-100 */
 }
 
 .dark .project-cover {
-  background: radial-gradient(22rem 14rem at 88% 6%, rgba(217, 119, 6, 0.34), transparent 66%), #17120e; /* night-900 */
+  background: radial-gradient(#2c3833 1px, transparent 1.3px) 0 0 / 16px 16px, #111815; /* night-700 on night-900 */
 }
 
 .project-shot {
-  transform: perspective(1100px) rotateY(-17deg) rotateX(8deg);
-  transform-origin: 0 0;
-  box-shadow: -18px 26px 44px rgba(68, 44, 16, 0.3);
-  outline: 1px solid rgba(28, 25, 23, 0.12);
-  transition: transform 0.5s ease;
+  box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.35);
+  outline: 1px solid rgba(26, 30, 25, 0.12); /* warm-900 */
+  transition: transform 0.3s ease;
 }
 
 .dark .project-shot {
-  box-shadow: -18px 26px 50px rgba(0, 0, 0, 0.6);
-  outline-color: rgba(246, 236, 208, 0.14);
+  box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.7);
+  outline-color: rgba(231, 238, 227, 0.14); /* cream-100 */
 }
 
 /* The same window on the project's own page, where the capture is content:
    facing the reader and whole. */
 .project-shot-flat {
-  box-shadow: 0 22px 44px -16px rgba(68, 44, 16, 0.4);
-  outline: 1px solid rgba(28, 25, 23, 0.12);
+  box-shadow: 0 22px 44px -16px rgba(29, 42, 34, 0.4);
+  outline: 1px solid rgba(26, 30, 25, 0.12); /* warm-900 */
 }
 
 .dark .project-shot-flat {
   box-shadow: 0 22px 50px -16px rgba(0, 0, 0, 0.75);
-  outline-color: rgba(246, 236, 208, 0.14);
+  outline-color: rgba(231, 238, 227, 0.14); /* cream-100 */
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .group:hover .project-shot {
-    transform: perspective(1100px) rotateY(-11deg) rotateX(5deg);
+    transform: translateY(-4px);
   }
 }
 
@@ -437,8 +421,7 @@
 
   /* Decorative animations off; scroll-reveal content stays visible */
   .animate-fade-in-up,
-  .animate-fade-in,
-  .animate-soft-ping {
+  .animate-fade-in {
     animation: none !important;
   }
 
@@ -453,10 +436,10 @@
   font-family: 'Newsreader', var(--serif-fallback), Georgia, serif;
   font-size: 11pt;
   font-weight: 700;
-  color: #b45309; /* accent-700: 5:1 on white (accent-600 fails AA at 11pt) */
+  color: #276348; /* accent-700: 7.1:1 on white */
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  border-bottom: 1px solid rgba(217, 119, 6, 0.35);
+  border-bottom: 1px solid rgba(51, 122, 89, 0.35); /* accent-600 */
   padding-bottom: 3px;
   margin-bottom: 8px;
 }

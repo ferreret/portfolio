@@ -18,7 +18,7 @@ interface ProjectDetailProps {
 }
 
 const statusStyles: Record<ProjectStatus, string> = {
-  production: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300',
+  production: 'bg-accent-100 text-accent-800 dark:bg-accent-900/40 dark:text-accent-300',
   prototype: 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300',
   archived: 'bg-warm-200 text-warm-700 dark:bg-warm-800 dark:text-warm-300',
   'in-development': 'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-300',
@@ -197,7 +197,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ data }) => {
 
       {project.content && (
         <div
-          className="prose prose-stone dark:prose-invert prose-lg max-w-none prose-headings:font-serif prose-headings:font-semibold prose-a:text-accent-700 dark:prose-a:text-accent-400 prose-code:[overflow-wrap:anywhere] prose-custom"
+          className="prose prose-warm dark:prose-invert prose-lg max-w-none prose-headings:font-serif prose-headings:font-semibold prose-a:text-accent-700 dark:prose-a:text-accent-400 prose-code:[overflow-wrap:anywhere] prose-custom"
           dangerouslySetInnerHTML={{ __html: project.content }}
         />
       )}
