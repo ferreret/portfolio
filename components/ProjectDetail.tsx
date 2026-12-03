@@ -17,9 +17,11 @@ interface ProjectDetailProps {
   data: AppContent;
 }
 
+// Production is the accent, filled; a prototype the same green, outlined (an inset
+// ring, so the badge keeps its size).
 const statusStyles: Record<ProjectStatus, string> = {
   production: 'bg-accent-100 text-accent-800 dark:bg-accent-900/40 dark:text-accent-300',
-  prototype: 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300',
+  prototype: 'ring-1 ring-inset ring-accent-300 text-accent-800 dark:ring-accent-700 dark:text-accent-300',
   archived: 'bg-warm-200 text-warm-700 dark:bg-warm-800 dark:text-warm-300',
   'in-development': 'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-300',
 };
