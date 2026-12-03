@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/og-image-v2.png" alt="Nicolás Barceló — AI & Software Engineer" width="720" />
+<img src="public/og-image-v3.png" alt="Nicolás Barceló — AI & Software Engineer" width="720" />
 
 # Portfolio personal
 
