@@ -177,16 +177,18 @@
   }
 }
 
-/* .serif-hero — the home h1: 41.6px, then 5.4vw up to 76.8px. Tuned on its
-   own two sentences (en, es), which run wider than the average title. */
+/* .serif-hero — the home h1: 41.6px, then 4.6vw up to 64px. Tuned on its
+   own two sentences (en, es), which run wider than the average title.
+   Between 47px (1024px wide) and 64px Newsreader widens by ~3%, more than
+   one Times setting can follow, hence its extra step at 1280px. */
 
 @font-face {
   font-family: 'Newsreader Fallback Hero';
   src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold'), local('LiberationSerif-Bold');
   font-weight: 100 900;
-  size-adjust: 105%;
-  ascent-override: 70.00%;
-  descent-override: 25.24%;
+  size-adjust: 104.5%;
+  ascent-override: 70.33%;
+  descent-override: 25.36%;
   line-gap-override: 0%;
 }
 
@@ -194,9 +196,9 @@
   font-family: 'Newsreader Fallback Hero Noto';
   src: local('Noto Serif Bold'), local('NotoSerif-Bold');
   font-weight: 100 900;
-  size-adjust: 88%;
-  ascent-override: 83.52%;
-  descent-override: 30.11%;
+  size-adjust: 87.5%;
+  ascent-override: 84.00%;
+  descent-override: 30.29%;
   line-gap-override: 0%;
 }
 
@@ -205,9 +207,9 @@
     font-family: 'Newsreader Fallback Hero';
     src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold'), local('LiberationSerif-Bold');
     font-weight: 100 900;
-    size-adjust: 110.5%;
-    ascent-override: 66.52%;
-    descent-override: 23.98%;
+    size-adjust: 106.5%;
+    ascent-override: 69.01%;
+    descent-override: 24.88%;
     line-gap-override: 0%;
   }
 
@@ -215,9 +217,21 @@
     font-family: 'Newsreader Fallback Hero Noto';
     src: local('Noto Serif Bold'), local('NotoSerif-Bold');
     font-weight: 100 900;
-    size-adjust: 91.5%;
-    ascent-override: 80.33%;
-    descent-override: 28.96%;
+    size-adjust: 90.5%;
+    ascent-override: 81.22%;
+    descent-override: 29.28%;
+    line-gap-override: 0%;
+  }
+}
+
+@media (min-width: 1280px) {
+  @font-face {
+    font-family: 'Newsreader Fallback Hero';
+    src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold'), local('LiberationSerif-Bold');
+    font-weight: 100 900;
+    size-adjust: 109.5%;
+    ascent-override: 67.12%;
+    descent-override: 24.20%;
     line-gap-override: 0%;
   }
 }
