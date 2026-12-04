@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T07:34:32.800Z",
+  "generatedAt": "2026-12-04T20:25:05.980Z",
   "user": "ferreret",
   "items": [
     {
@@ -10,24 +10,6 @@
       "latestCommitUrl": "https://github.com/ferreret/docscan/commit/c5008eed22fab6f784072363e6ffffdc507757c6",
       "pushCount": 20,
       "latestAt": "2026-12-01T20:27:04Z"
-    },
-    {
-      "repo": "ferreret/clinical-intake-verifier",
-      "repoShort": "clinical-intake-verifier",
-      "repoUrl": "https://github.com/ferreret/clinical-intake-verifier",
-      "latestMessage": "fix(mapping): ask about a long form in parts",
-      "latestCommitUrl": "https://github.com/ferreret/clinical-intake-verifier/commit/8b0bc2dabd4dfef7abc2780c2782a55966dc7534",
-      "pushCount": 1,
-      "latestAt": "2026-11-20T08:55:00Z"
-    },
-    {
-      "repo": "ferreret/clinical-intake-verifier",
-      "repoShort": "clinical-intake-verifier",
-      "repoUrl": "https://github.com/ferreret/clinical-intake-verifier",
-      "latestMessage": "feat(verify): show the diagnosis read on the form above the tests",
-      "latestCommitUrl": "https://github.com/ferreret/clinical-intake-verifier/commit/e62762ea60e262814837d5a4e7b7695a68d277c7",
-      "pushCount": 2,
-      "latestAt": "2026-11-19T11:24:54Z"
     }
   ],
   "languages": [
@@ -117,7 +99,7 @@
       "1433211",
       "1224221",
       "1333341",
-      "124431-"
+      "124433-"
     ]
   }
 }
