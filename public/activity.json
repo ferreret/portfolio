@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T06:27:04.848Z",
+  "generatedAt": "2026-12-04T07:34:32.800Z",
   "user": "ferreret",
   "items": [
     {
@@ -8,7 +8,7 @@
       "repoUrl": "https://github.com/ferreret/docscan",
       "latestMessage": "docs: progress report — OCR, Configurador y transferencias a PDF (2026-12-01)",
       "latestCommitUrl": "https://github.com/ferreret/docscan/commit/c5008eed22fab6f784072363e6ffffdc507757c6",
-      "pushCount": 19,
+      "pushCount": 20,
       "latestAt": "2026-12-01T20:27:04Z"
     },
     {
@@ -28,15 +28,6 @@
       "latestCommitUrl": "https://github.com/ferreret/clinical-intake-verifier/commit/e62762ea60e262814837d5a4e7b7695a68d277c7",
       "pushCount": 2,
       "latestAt": "2026-11-19T11:24:54Z"
-    },
-    {
-      "repo": "ferreret/clinical-intake-verifier",
-      "repoShort": "clinical-intake-verifier",
-      "repoUrl": "https://github.com/ferreret/clinical-intake-verifier",
-      "latestMessage": "docs(roadmap): real handwritten requests and a private set, 2026-11-18",
-      "latestCommitUrl": "https://github.com/ferreret/clinical-intake-verifier/commit/6f0c6ebacd39b050042e772fd2969f080e38d8bc",
-      "pushCount": 1,
-      "latestAt": "2026-11-18T12:38:42Z"
     }
   ],
   "languages": [
@@ -126,7 +117,7 @@
       "1433211",
       "1224221",
       "1333341",
-      "12441--"
+      "124431-"
     ]
   }
 }
