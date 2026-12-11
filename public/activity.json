@@ -1,7 +1,16 @@
 {
-  "generatedAt": "2026-12-10T13:24:34.583Z",
+  "generatedAt": "2026-12-11T08:57:12.536Z",
   "user": "ferreret",
   "items": [
+    {
+      "repo": "ferreret/clinical-intake-verifier",
+      "repoShort": "clinical-intake-verifier",
+      "repoUrl": "https://github.com/ferreret/clinical-intake-verifier",
+      "latestMessage": "docs(roadmap): close the Qwen4 test and note its handwritten-set look",
+      "latestCommitUrl": "https://github.com/ferreret/clinical-intake-verifier/commit/d491b89cf3d60232b26bde167c080f0b77ffdcd8",
+      "pushCount": 1,
+      "latestAt": "2026-12-09T09:45:41Z"
+    },
     {
       "repo": "ferreret/docscan",
       "repoShort": "docscan",
@@ -99,7 +108,7 @@
       "1224221",
       "1333341",
       "1244331",
-      "11121--"
+      "132331-"
     ]
   }
 }
