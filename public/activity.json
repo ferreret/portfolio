@@ -1,7 +1,16 @@
 {
-  "generatedAt": "2026-12-19T04:13:06.665Z",
+  "generatedAt": "2026-12-19T20:56:44.931Z",
   "user": "ferreret",
   "items": [
+    {
+      "repo": "ferreret/clinical-intake-verifier",
+      "repoShort": "clinical-intake-verifier",
+      "repoUrl": "https://github.com/ferreret/clinical-intake-verifier",
+      "latestMessage": "fix(claude-panel): «Ampliar» says why when the window is not given, and /verificador ampliar asks for it",
+      "latestCommitUrl": "https://github.com/ferreret/clinical-intake-verifier/commit/054085039f3887b388364ca4f1893b785a97fd26",
+      "pushCount": 1,
+      "latestAt": "2026-12-18T16:09:48Z"
+    },
     {
       "repo": "ferreret/clinical-intake-verifier",
       "repoShort": "clinical-intake-verifier",
