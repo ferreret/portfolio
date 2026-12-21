@@ -1,7 +1,16 @@
 {
-  "generatedAt": "2026-12-21T04:23:54.971Z",
+  "generatedAt": "2026-12-21T14:28:21.748Z",
   "user": "ferreret",
   "items": [
+    {
+      "repo": "ferreret/clinical-intake-verifier",
+      "repoShort": "clinical-intake-verifier",
+      "repoUrl": "https://github.com/ferreret/clinical-intake-verifier",
+      "latestMessage": "docs(claude-panel): the real volante's printed form, approved before for its insurer",
+      "latestCommitUrl": "https://github.com/ferreret/clinical-intake-verifier/commit/8c8a546dfd973b784a858017b53b228a11bea940",
+      "pushCount": 1,
+      "latestAt": "2026-12-21T09:00:00Z"
+    },
     {
       "repo": "ferreret/clinical-intake-verifier",
       "repoShort": "clinical-intake-verifier",
