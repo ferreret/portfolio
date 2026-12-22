@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T13:37:14.760Z",
+  "generatedAt": "2026-12-22T22:47:49.988Z",
   "user": "ferreret",
   "items": [
     {
@@ -33,10 +33,10 @@
       "repo": "ferreret/docscan",
       "repoShort": "docscan",
       "repoUrl": "https://github.com/ferreret/docscan",
-      "latestMessage": "docs: progress report — OCR, Configurador y transferencias a PDF (2026-12-01)",
-      "latestCommitUrl": "https://github.com/ferreret/docscan/commit/c5008eed22fab6f784072363e6ffffdc507757c6",
-      "pushCount": 20,
-      "latestAt": "2026-12-01T20:27:04Z"
+      "latestMessage": "Merge main en el PR #22: conserva los textos del #21 y del #23",
+      "latestCommitUrl": "https://github.com/ferreret/docscan/commit/0a51340352b43b5f958887bf056ee81c86f1caaf",
+      "pushCount": 3,
+      "latestAt": "2026-12-01T14:33:51Z"
     }
   ],
   "languages": [
