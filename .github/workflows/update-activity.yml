@@ -29,8 +29,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USER: ferreret
-          # Comma- or newline-separated; see HIDDEN_TERMS in the script.
-          ACTIVITY_HIDDEN_TERMS: ${{ secrets.ACTIVITY_HIDDEN_TERMS }}
+          # Comma- or newline-separated; see HIDDEN_TERMS in the script. Two
+          # secrets because GitHub never shows a secret's value: adding a term to
+          # one means writing all its terms again.
+          ACTIVITY_HIDDEN_TERMS: |
+            ${{ secrets.ACTIVITY_HIDDEN_TERMS }}
+            ${{ secrets.ACTIVITY_HIDDEN_TERMS_EXTRA }}
         run: node scripts/fetch-activity.mjs
 
       - name: Commit if changed
