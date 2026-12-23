@@ -81,7 +81,7 @@ flowchart LR
 
 ## 📄 CV imprimible
 
-El CV se renderiza en `/cv` (inglés) y `/es/cv` (español) desde `data/cv/{en,es}.ts` mediante `components/CVView.tsx`. Para regenerar los PDF:
+El CV se renderiza en `/cv` (inglés) y `/es/cv` (español) desde `data/cv/{en,es}.ts` mediante `components/CVView.tsx`: dos páginas por idioma, con los proyectos y las habilidades en la primera y la experiencia, la educación y las certificaciones en la segunda. Los enlaces de cada proyecto salen de sus datos en `data/projects/`, por su `slug`. Para regenerar los PDF:
 
 1. Abrir `/cv` o `/es/cv` en el navegador
 2. `Ctrl+P` → Save as PDF, A4, **"Background graphics" activado**

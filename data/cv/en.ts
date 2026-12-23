@@ -2,68 +2,135 @@ import { CVContent } from '@/types';
 
 export const cvEn: CVContent = {
   labels: {
-    summary: "Summary",
-    experience: "Professional Experience",
+    projects: "Personal projects",
+    skills: "Skills",
+    experience: "Professional experience",
     education: "Education",
     certifications: "Certifications",
-    skills: "Skills",
-    languages: "Languages",
-    portfolio: "Portfolio",
+    demo: "Demo",
+    details: "Details",
+    code: "Code",
   },
   summary: [
-    "AI & Software Engineer with 26+ years of experience designing and implementing high-impact solutions across enterprise systems, document management, and process automation.",
-    "Currently focused on AI Agents, LLM orchestration, and intelligent automation, combining a strong foundation in .NET development with expertise in Python, NLP, and Generative AI.",
-    "Passionate about rapidly prototyping, testing, and scaling AI systems that enhance decision-making, optimize workflows, and deliver measurable business impact.",
+    "I build AI solutions that read documents, understand what they say and act on it: extraction with vision models, text and voice agents, and the evaluation that shows whether they are reliable.",
+    "Behind that are 27+ years of enterprise software, with .NET, SQL Server and document management for industry and healthcare.",
+  ],
+  projects: [
+    {
+      slug: "clinical-intake-verifier",
+      name: "Clinical Intake Verifier",
+      subtitle: "AI-assisted intake of clinical lab requests, with human review",
+      period: "Sept – Dec 2026",
+      bullets: [
+        "A vision model reads the form, the lab’s records (simulated) check every field, and a technician approves. When the model and the records disagree, a person decides.",
+        "Measured on 200 synthetic requests: no document linked to the wrong patient, and 99.8% field precision with Gemini Flash (99.5% with a local model). Continuous integration fails if any measure drops below its floor.",
+      ],
+      tech: "Next.js, TypeScript, Gemini Flash, local Qwen (LM Studio), SQLite, Python, Docker, GitHub Actions",
+    },
+    {
+      slug: "vet-front-desk-agent",
+      name: "Vet Front Desk Agent",
+      subtitle: "AI phone front desk for veterinary clinics",
+      period: "Oct 2026",
+      bullets: [
+        "Answers the call by voice, works out who is calling from an old database, and books, moves or cancels appointments. Identification is done in code: until it confirms the person, the model cannot see their data.",
+        "No false identifications in 174,567 simulated calls to the resolver. Model chosen among ten from four providers, using LLM-simulated callers; it costs $0.01 per call.",
+      ],
+      tech: "Python, tool calling, Gemini, Claude and OpenAI, LiveKit, ElevenLabs, WebRTC, SIP, pytest, Docker",
+    },
+    {
+      slug: "docscan-studio",
+      name: "DocScan Studio",
+      subtitle: "Batch document capture for Linux and Windows",
+      period: "Since March 2026",
+      bullets: [
+        "Scanning, image processing, barcodes, OCR and export, through a pipeline set up by hand or by talking to an AI. It reimplements in Python a .NET product that is in production in hospitals. 1,226 automated tests.",
+      ],
+      tech: "Python, PySide6, OpenCV, RapidOCR, EasyOCR, Tesseract, SQLAlchemy, Anthropic and OpenAI SDKs",
+    },
+    {
+      slug: "batch-reactor-reprocess-classifier",
+      name: "Batch Reactor Reprocess Classifier",
+      subtitle: "Predicting industrial reprocessing",
+      period: "Master’s thesis 2023 · demo 2026",
+      bullets: [
+        "Predicts, before a batch is run, which orders will end out of spec, using real anonymised data from 490 orders: 86% test accuracy and 13 business recommendations.",
+      ],
+      tech: "Python, XGBoost, scikit-learn, pandas, Streamlit, Docker",
+    },
+  ],
+  skills: [
+    {
+      category: "LLM systems",
+      items: "agents and tool calling, document extraction with vision models, prompt engineering, MCP; OpenAI, Anthropic and Gemini APIs; local models with LM Studio; n8n",
+    },
+    {
+      category: "Evaluation",
+      items: "synthetic sets with known answers, LLM-simulated users, LLM as judge, minimum scores enforced in CI",
+    },
+    {
+      category: "Voice",
+      items: "LiveKit Agents, ElevenLabs Agents, WebRTC, SIP",
+    },
+    {
+      category: "Documents",
+      items: "OCR/ICR, barcodes, Azure Form Recognizer, OpenCV, PyMuPDF",
+    },
+    {
+      category: "Development",
+      items: "Python, FastAPI, .NET (C#, VB.NET, WPF, WinForms, Minimal API), TypeScript, React, Next.js",
+    },
+    {
+      category: "Machine learning and data",
+      items: "scikit-learn, XGBoost, pandas, SQL Server, SQLite",
+    },
+    {
+      category: "Deployment",
+      items: "Docker, GitHub Actions",
+    },
+    {
+      category: "Languages",
+      items: "native Spanish and Catalan, professional English",
+    },
   ],
   experience: [
     {
       company: "Tecnomedia Sistemas",
-      role: "Data and Documentation Technology Specialist",
+      role: "AI & Software Engineer",
       period: "Nov 2002 – Present",
-      location: "Barcelona, Spain",
       sections: [
         {
-          title: "AI Agents & Generative AI",
+          title: "AI agents and generative AI",
           bullets: [
-            "Built and deployed AI agents for decision automation and enterprise system integration using LangChain, LangGraph, CrewAI, n8n, and Azure AI.",
-            "Integrated generative AI models through the OpenAI SDK, enabling rapid prototyping and reliable LLM-based automation.",
-            "Designed multi-agent orchestration pipelines for real-world use cases (document workflows, healthcare scheduling, CRM integrations).",
-            "Leveraging Agentic Programming principles and modern CLI tools (Claude Code, Gemini CLI, Antigravity) to build, test, and scale autonomous agent architectures and intelligent automation within company projects.",
+            "AI agents and LLM-based automations for real use cases (documents, healthcare scheduling and CRM integrations), with n8n and the OpenAI SDK.",
+            "Development with coding agents (Claude Code, Gemini CLI, Antigravity) on company projects.",
           ],
         },
         {
-          title: "Document & Data Solutions",
+          title: "Documents and data",
           bullets: [
-            "Led development of document management applications in .NET (C# / WPF / WinForms) and SQL Server.",
-            "Designed workflows for digitization, indexing, OCR/ICR, and barcode recognition in industrial and healthcare domains.",
+            "Modernisation to .NET 10 of a document capture product in production in hospitals.",
+            "Led the development of document management applications in .NET (C#, WPF, WinForms) and SQL Server.",
+            "Designed digitisation, indexing, OCR/ICR and barcode workflows for industry and healthcare.",
+            "Content-based text classification (NLP) for knowledge management.",
           ],
         },
         {
-          title: "AI/ML Projects",
+          title: "Integration and automation",
           bullets: [
-            "Developed content-based text classification (NLP) for knowledge management.",
-            "Directed a quality prediction project in the chemical industry using ML models.",
-          ],
-        },
-        {
-          title: "Integration & Automation",
-          bullets: [
-            "Implemented RPA solutions with C#, Python, and low-code (n8n).",
-            "Built REST APIs and integrated enterprise systems with Minimal API and FastAPI.",
+            "REST APIs and enterprise system integration with Minimal API and FastAPI, and RPA automations in C# and Python.",
           ],
         },
       ],
     },
     {
       company: "NexTReT",
-      role: "Programmer - Analyst Programmer",
+      role: "Analyst Programmer",
       period: "Dec 2000 – Nov 2002",
-      location: "Barcelona, Spain",
       sections: [
         {
           bullets: [
-            "Developed enterprise applications in VB6, SQL Server, ASP (VBScript) for insurance and consultancy clients.",
-            "Built HR and payroll management solutions with PowerBuilder.",
+            "Enterprise applications in VB6, ASP and SQL Server for insurance and consultancy; HR and payroll with PowerBuilder.",
           ],
         },
       ],
@@ -72,38 +139,13 @@ export const cvEn: CVContent = {
       company: "Datasix Sistemas",
       role: "Consultant",
       period: "Oct 1999 – Dec 2000",
-      location: "Barcelona, Spain",
       sections: [
         {
           bullets: [
-            "Designed and implemented Business Intelligence solutions (VBA, SQL Server, multidimensional analysis).",
-            "Developed Data Warehouses and Data Marts and trained users in BI tools.",
+            "Business Intelligence: data warehouses, data marts, multidimensional analysis and user training.",
           ],
         },
       ],
     },
   ],
-  skills: [
-    {
-      category: "AI & ML",
-      items: "LLMs, Agentic Programming, Prompt Engineering, AI Agents, LangChain, LangGraph, CrewAI, OpenAI SDK, Claude Code, Gemini CLI, Antigravity, NLP, RAG pipelines",
-    },
-    {
-      category: "Software Development",
-      items: ".NET (C#, VB.NET, WinForms, WPF), Python, JavaScript/TypeScript",
-    },
-    {
-      category: "Data & Cloud",
-      items: "SQL Server, NoSQL, Azure (Functions, AI, Synapse, Data Factory), Docker",
-    },
-    {
-      category: "Automation",
-      items: "RPA frameworks, n8n, API development (REST, OpenAPI)",
-    },
-    {
-      category: "BI & Visualization",
-      items: "Power BI, process mapping, human-in-the-loop systems",
-    },
-  ],
-  languages: "Native Spanish & Catalan · Professional English",
 };
