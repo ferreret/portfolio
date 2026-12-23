@@ -45,7 +45,7 @@
 |---|---|
 | `npm install` | Instalar dependencias |
 | `npm run dev` | Servidor de desarrollo en `http://localhost:3000` |
-| `npm run build` | Build de producción a `dist/`: bundle + un HTML prerenderizado por página e idioma + `sitemap.xml` |
+| `npm run build` | Build de producción a `dist/`: bundle + un HTML prerenderizado por página e idioma + `sitemap.xml` + `llms.txt` (resumen de la web para asistentes de IA; sale de `contentData.ts`, no se edita a mano) |
 | `npm run preview` | Previsualizar el build de producción |
 | `npm run typecheck` | `tsc --noEmit` (mismo comando que corre el hook) |
 
