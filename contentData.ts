@@ -91,7 +91,7 @@ const enContent: AppContent = {
     ariaLinkedinProfile: "LinkedIn profile",
     ariaXProfile: "X profile",
     contactEmailCopy: "Copy",
-    metaDescription: "AI & Software Engineer with 26+ years of experience. Specialized in AI Agents, LLM orchestration, and intelligent automation.",
+    metaDescription: "AI & Software Engineer with 27+ years of experience. Specialized in AI Agents, LLM orchestration, and intelligent automation.",
     githubLanguagesTitle: "Top languages",
     githubGraphAlt: "GitHub contribution graph for the last year",
     githubGraphAltRecent: "GitHub contribution graph for the last few months",
@@ -128,15 +128,15 @@ const enContent: AppContent = {
     linkedin: "https://www.linkedin.com/in/ferreret/",
     github: "https://github.com/ferreret",
     x: "https://x.com/nickpage100",
-    summary: `AI & Software Engineer with 26+ years of experience designing and implementing high-impact solutions across enterprise systems, document management, and process automation. Currently focused on AI Agents, LLM orchestration, and intelligent automation, combining a strong foundation in .NET development with expertise in Python, NLP, and Generative AI. Passionate about rapidly prototyping, testing, and scaling AI systems that enhance decision-making, optimize workflows, and deliver measurable business impact.`,
+    summary: "I build AI solutions that read documents, understand what they say and act on it: extraction with vision models, text and voice agents, and the evaluation that shows whether they are reliable. Behind that are 27+ years of enterprise software, with .NET, SQL Server and document management for industry and healthcare.",
     education: [
       {
-        degree: "Master's in AI, Data Science & ML and Big Data",
+        degree: "Master’s in AI, Data Science & ML and Big Data",
         institution: "IEBS Business School",
-        period: "Nov 2022 - Sept 2023"
+        period: "Nov 2022 – Sept 2023"
       },
       {
-        degree: "Bachelor's Degree in Physics",
+        degree: "Bachelor’s Degree in Physics",
         institution: "Universitat de Barcelona",
         period: "Jun 1999"
       }
@@ -152,21 +152,22 @@ const enContent: AppContent = {
   experience: [
     {
       company: "Tecnomedia Sistemas",
-      role: "Data and Documentation Technology Specialist",
+      role: "AI & Software Engineer",
       period: "Nov 2002 – Present",
       location: "Barcelona, Spain",
       highlights: [
-        "Built and deployed AI agents for decision automation and enterprise system integration using LangChain, LangGraph, CrewAI, n8n, and Azure AI.",
-        "Integrated generative AI models through the OpenAI SDK, enabling rapid prototyping and reliable LLM-based automation.",
-        "Designed multi-agent orchestration pipelines for real-world use cases (document workflows, healthcare scheduling, CRM integrations).",
-        "Led development of document management applications in .NET (C# / WPF / WinForms) and SQL Server.",
-        "Developed content-based text classification (NLP) for knowledge management and directed quality prediction projects using ML models.",
-        "Leveraged agentic coding tools (Claude Code, Gemini CLI, Antigravity) for accelerated software development and AI-assisted prototyping."
+        "AI agents and LLM-based automations for real use cases (documents, healthcare scheduling and CRM integrations), with n8n and the OpenAI SDK.",
+        "Development with coding agents (Claude Code, Gemini CLI, Antigravity) on company projects.",
+        "Modernisation to .NET 10 of a document capture product in production in hospitals.",
+        "Led the development of document management applications in .NET (C#, WPF, WinForms) and SQL Server.",
+        "Designed digitisation, indexing, OCR/ICR and barcode workflows for industry and healthcare.",
+        "Content-based text classification (NLP) for knowledge management.",
+        "REST APIs and enterprise system integration with Minimal API and FastAPI, and RPA automations in C# and Python."
       ]
     },
     {
       company: "NexTReT",
-      role: "Programmer - Analyst Programmer",
+      role: "Analyst Programmer",
       period: "Dec 2000 - Nov 2002",
       location: "Barcelona, Spain",
       highlights: [
@@ -188,23 +189,23 @@ const enContent: AppContent = {
   skillCategories: [
     {
       category: "AI & Machine Learning",
-      skills: ["LLMs", "Prompt Engineering", "AI Agents", "Agentic Coding", "Claude Code", "Gemini CLI", "Antigravity", "LangChain", "LangGraph", "CrewAI", "OpenAI SDK", "NLP", "RAG Pipelines", "pgvector", "Qdrant", "Pinecone", "LangSmith", "Scikit-learn", "TensorFlow", "YOLO"]
+      skills: ["AI Agents", "Tool Calling", "Vision Models", "Prompt Engineering", "LLM Evaluation", "MCP", "OpenAI SDK", "Anthropic SDK", "Gemini API", "Local LLMs", "Claude Code", "LiveKit Agents", "ElevenLabs Agents", "n8n", "scikit-learn", "XGBoost", "pandas"]
     },
     {
       category: "Software Development",
-      skills: [".NET (C#, VB.NET)", "Python", "JavaScript/TypeScript", "WinForms", "WPF"]
+      skills: ["Python", "FastAPI", ".NET (C#, VB.NET)", "WPF", "WinForms", "TypeScript", "React", "Next.js"]
     },
     {
-      category: "Data & Cloud",
-      skills: ["SQL Server", "NoSQL", "Azure Functions", "Azure AI", "Synapse", "Data Factory", "Docker"]
+      category: "Documents & Data",
+      skills: ["OCR/ICR", "Barcodes", "Azure Form Recognizer", "OpenCV", "PyMuPDF", "SQL Server", "SQLite"]
     },
     {
-      category: "Automation & BI",
-      skills: ["RPA Frameworks", "n8n", "REST APIs", "Power BI", "Process Mapping"]
+      category: "Deployment & Automation",
+      skills: ["Docker", "GitHub Actions", "REST APIs", "RPA"]
     }
   ],
   heroStats: [
-    { value: "26+", label: "Years in tech" },
+    { value: "27+", label: "Years in tech" },
     { value: "24+", label: "Years at Tecnomedia" },
     { value: "2023", label: "Master in AI — IEBS" }
   ],
@@ -302,7 +303,7 @@ const esContent: AppContent = {
     ariaLinkedinProfile: "Perfil de LinkedIn",
     ariaXProfile: "Perfil de X",
     contactEmailCopy: "Copiar",
-    metaDescription: "AI & Software Engineer con más de 26 años de experiencia. Especializado en Agentes de IA, orquestación de LLMs y automatización inteligente.",
+    metaDescription: "AI & Software Engineer con más de 27 años de experiencia. Especializado en Agentes de IA, orquestación de LLMs y automatización inteligente.",
     githubLanguagesTitle: "Lenguajes principales",
     githubGraphAlt: "Gráfico de contribuciones en GitHub del último año",
     githubGraphAltRecent: "Gráfico de contribuciones en GitHub de los últimos meses",
@@ -339,12 +340,12 @@ const esContent: AppContent = {
     linkedin: "https://www.linkedin.com/in/ferreret/",
     github: "https://github.com/ferreret",
     x: "https://x.com/nickpage100",
-    summary: `AI & Software Engineer con más de 26 años de experiencia diseñando e implementando soluciones de alto impacto en sistemas empresariales, gestión documental y automatización de procesos. Actualmente enfocado en Agentes de IA, orquestación de LLMs y automatización inteligente, combinando una sólida base en desarrollo .NET con experiencia en Python, NLP e IA Generativa. Apasionado por prototipar, probar y escalar rápidamente sistemas de IA que mejoren la toma de decisiones, optimicen flujos de trabajo y entreguen valor comercial medible.`,
+    summary: "Creo soluciones con IA que leen documentos, entienden lo que dicen y actúan: extracción con modelos de visión, agentes por texto y por voz, y la evaluación para saber si son fiables. Detrás hay más de 27 años de software empresarial, con .NET, SQL Server y gestión documental para industria y sanidad.",
     education: [
       {
         degree: "Máster en IA, Data Science & ML y Big Data",
         institution: "IEBS Business School",
-        period: "Nov 2022 - Sept 2023"
+        period: "Nov 2022 – Sept 2023"
       },
       {
         degree: "Licenciatura en Física",
@@ -363,21 +364,22 @@ const esContent: AppContent = {
   experience: [
     {
       company: "Tecnomedia Sistemas",
-      role: "Especialista en Tecnología de Datos y Documentación",
+      role: "AI & Software Engineer",
       period: "Nov 2002 – Actualidad",
       location: "Barcelona, España",
       highlights: [
-        "Construcción y despliegue de agentes de IA para automatización de decisiones e integración de sistemas empresariales usando LangChain, LangGraph, CrewAI, n8n y Azure AI.",
-        "Integración de modelos de IA generativa a través del SDK de OpenAI, permitiendo prototipado rápido y automatización confiable basada en LLMs.",
-        "Diseño de pipelines de orquestación multi-agente para casos de uso reales (flujos de trabajo documentales, programación sanitaria, integraciones CRM).",
-        "Liderazgo en el desarrollo de aplicaciones de gestión documental en .NET (C# / WPF / WinForms) y SQL Server.",
-        "Desarrollo de clasificación de texto basada en contenido (NLP) para gestión del conocimiento y proyectos de predicción de calidad utilizando modelos de ML.",
-        "Uso de herramientas de programación agéntica (Claude Code, Gemini CLI, Antigravity) para desarrollo acelerado de software y prototipado asistido por IA."
+        "Agentes de IA y automatizaciones con modelos de lenguaje para casos reales (documentos, agenda sanitaria e integraciones con CRM), con n8n y el SDK de OpenAI.",
+        "Desarrollo con agentes de programación (Claude Code, Gemini CLI, Antigravity) en los proyectos de la empresa.",
+        "Modernización a .NET 10 de un producto de captura documental en producción en hospitales.",
+        "Liderazgo en el desarrollo de aplicaciones de gestión documental en .NET (C#, WPF, WinForms) y SQL Server.",
+        "Diseño de flujos de digitalización, indexación, OCR/ICR y lectura de códigos de barras en industria y sanidad.",
+        "Clasificación de textos por su contenido (NLP) para gestión del conocimiento.",
+        "APIs REST e integración de sistemas empresariales con Minimal API y FastAPI, y automatizaciones RPA con C# y Python."
       ]
     },
     {
       company: "NexTReT",
-      role: "Programador - Analista Programador",
+      role: "Analista programador",
       period: "Dic 2000 - Nov 2002",
       location: "Barcelona, España",
       highlights: [
@@ -399,23 +401,23 @@ const esContent: AppContent = {
   skillCategories: [
     {
       category: "IA y Machine Learning",
-      skills: ["LLMs", "Prompt Engineering", "AI Agents", "Agentic Coding", "Claude Code", "Gemini CLI", "Antigravity", "LangChain", "LangGraph", "CrewAI", "OpenAI SDK", "NLP", "RAG Pipelines", "pgvector", "Qdrant", "Pinecone", "LangSmith", "Scikit-learn", "TensorFlow", "YOLO"]
+      skills: ["Agentes de IA", "Tool Calling", "Modelos de visión", "Prompt Engineering", "Evaluación de LLM", "MCP", "OpenAI SDK", "Anthropic SDK", "Gemini API", "LLM en local", "Claude Code", "LiveKit Agents", "ElevenLabs Agents", "n8n", "scikit-learn", "XGBoost", "pandas"]
     },
     {
       category: "Desarrollo de Software",
-      skills: [".NET (C#, VB.NET)", "Python", "JavaScript/TypeScript", "WinForms", "WPF"]
+      skills: ["Python", "FastAPI", ".NET (C#, VB.NET)", "WPF", "WinForms", "TypeScript", "React", "Next.js"]
     },
     {
-      category: "Datos y Cloud",
-      skills: ["SQL Server", "NoSQL", "Azure Functions", "Azure AI", "Synapse", "Data Factory", "Docker"]
+      category: "Documentos y Datos",
+      skills: ["OCR/ICR", "Códigos de barras", "Azure Form Recognizer", "OpenCV", "PyMuPDF", "SQL Server", "SQLite"]
     },
     {
-      category: "Automatización y BI",
-      skills: ["RPA Frameworks", "n8n", "REST APIs", "Power BI", "Mapeo de Procesos"]
+      category: "Despliegue y Automatización",
+      skills: ["Docker", "GitHub Actions", "REST APIs", "RPA"]
     }
   ],
   heroStats: [
-    { value: "26+", label: "Años en tecnología" },
+    { value: "27+", label: "Años en tecnología" },
     { value: "24+", label: "Años en Tecnomedia" },
     { value: "2023", label: "Máster en IA — IEBS" }
   ],
