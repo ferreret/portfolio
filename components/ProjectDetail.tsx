@@ -66,8 +66,6 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ data }) => {
     <PageShell width="narrow" surface="sheet">
       <BackLink to="/projects" label={data.ui.backToProjects} />
 
-      {project.imageUrl && <ProjectShot variant="page" src={project.imageUrl} alt={project.title} className="mb-10" />}
-
       <header className="mb-10">
         <div className="flex flex-wrap gap-2 mb-4">
           {project.tags.map(tag => (
@@ -75,10 +73,10 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ data }) => {
           ))}
         </div>
         <h1 className="font-serif serif-title text-3xl md:text-5xl font-semibold text-warm-900 dark:text-warm-50 mb-6 leading-tight">{project.title}</h1>
-        <p className="text-lg text-warm-500 dark:text-warm-400 leading-relaxed pb-8">{project.description}</p>
+        <p className="text-lg text-warm-500 dark:text-warm-400 leading-relaxed">{project.description}</p>
 
         {(demoUrl || repoUrl) && (
-          <div className="flex flex-wrap gap-3 pb-8">
+          <div className="flex flex-wrap gap-3 mt-8">
             {demoUrl && (
               <a
                 href={demoUrl}
@@ -103,34 +101,37 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ data }) => {
             )}
           </div>
         )}
-
-        {hasMeta && (
-          <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-warm-100 dark:border-warm-800 pt-6">
-            {project.status && statusLabel && (
-              <div>
-                <dt className="text-xs uppercase tracking-wider text-warm-500 dark:text-warm-400 mb-1">{cs.statusLabel}</dt>
-                <dd>
-                  <span className={`inline-block text-xs font-semibold px-2 py-1 rounded ${statusStyles[project.status]}`}>
-                    {statusLabel}
-                  </span>
-                </dd>
-              </div>
-            )}
-            {project.role && (
-              <div>
-                <dt className="text-xs uppercase tracking-wider text-warm-500 dark:text-warm-400 mb-1">{cs.roleLabel}</dt>
-                <dd className="text-sm text-warm-700 dark:text-warm-200">{project.role}</dd>
-              </div>
-            )}
-            {project.timeline && (
-              <div>
-                <dt className="text-xs uppercase tracking-wider text-warm-500 dark:text-warm-400 mb-1">{cs.timelineLabel}</dt>
-                <dd className="text-sm text-warm-700 dark:text-warm-200">{project.timeline}</dd>
-              </div>
-            )}
-          </dl>
-        )}
       </header>
+
+      {/* After the title, the summary and the demo link, which are what a visitor needs first. */}
+      {project.imageUrl && <ProjectShot variant="page" src={project.imageUrl} alt={project.title} className="mb-10" />}
+
+      {hasMeta && (
+        <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12">
+          {project.status && statusLabel && (
+            <div>
+              <dt className="text-xs uppercase tracking-wider text-warm-500 dark:text-warm-400 mb-1">{cs.statusLabel}</dt>
+              <dd>
+                <span className={`inline-block text-xs font-semibold px-2 py-1 rounded ${statusStyles[project.status]}`}>
+                  {statusLabel}
+                </span>
+              </dd>
+            </div>
+          )}
+          {project.role && (
+            <div>
+              <dt className="text-xs uppercase tracking-wider text-warm-500 dark:text-warm-400 mb-1">{cs.roleLabel}</dt>
+              <dd className="text-sm text-warm-700 dark:text-warm-200">{project.role}</dd>
+            </div>
+          )}
+          {project.timeline && (
+            <div>
+              <dt className="text-xs uppercase tracking-wider text-warm-500 dark:text-warm-400 mb-1">{cs.timelineLabel}</dt>
+              <dd className="text-sm text-warm-700 dark:text-warm-200">{project.timeline}</dd>
+            </div>
+          )}
+        </dl>
+      )}
 
       {project.businessMetrics && project.businessMetrics.length > 0 && (
         <section className="mb-12">

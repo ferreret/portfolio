@@ -263,6 +263,8 @@ export interface AppContent {
     metaDescription: string;
     githubLanguagesTitle: string;
     githubGraphAlt: string;
+    /** Same graph on narrow screens, cut to the latest weeks. */
+    githubGraphAltRecent: string;
     githubLess: string;
     githubMore: string;
     errorTitle: string;
