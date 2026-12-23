@@ -42,6 +42,8 @@ export interface ProjectItem {
   id: string;
   /** URL segment: /projects/<slug>. Same in both languages; matches the data file's name. */
   slug: string;
+  /** 1200×630 picture for link previews, in `public/og/`; the site's own card when missing. */
+  shareImage?: string;
   title: string;
   description: string;
   tags: string[];
@@ -71,6 +73,8 @@ export interface BlogPost {
   id: string;
   /** URL segment: /blog/<slug>. Same in both languages; matches the data file's name. */
   slug: string;
+  /** 1200×630 picture for link previews, in `public/og/`; the site's own card when missing. */
+  shareImage?: string;
   title: string;
   date: string;
   excerpt: string;

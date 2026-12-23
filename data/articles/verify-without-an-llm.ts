@@ -138,6 +138,7 @@ export const verifyWithoutAnLlm: { en: BlogPost; es: BlogPost } = {
   en: {
     id: "6",
     slug: "verify-without-an-llm",
+    shareImage: "/og/verify-without-an-llm-en.jpg",
     title: "What You Can Verify Without an LLM in a System Built on LLMs",
     date: "2026-10-21",
     readTime: "8 min read",
@@ -148,6 +149,7 @@ export const verifyWithoutAnLlm: { en: BlogPost; es: BlogPost } = {
   es: {
     id: "6",
     slug: "verify-without-an-llm",
+    shareImage: "/og/verify-without-an-llm-es.jpg",
     title: "Lo que se puede verificar sin un LLM en un sistema construido sobre LLMs",
     date: "21-10-2026",
     readTime: "8 min de lectura",

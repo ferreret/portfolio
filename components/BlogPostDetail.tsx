@@ -18,7 +18,11 @@ export const BlogPostDetail: React.FC<BlogPostDetailProps> = ({ data }) => {
   const { slug } = useParams<{ slug: string }>();
   const toLocale = useLocalePath();
   const post = data.blog.find(p => p.slug === slug);
-  usePageMeta(post?.title, post?.excerpt, { skip: !post });
+  usePageMeta(post?.title, post?.excerpt, {
+    skip: !post,
+    image: post?.shareImage,
+    published: post && formatPostDate(post.date, data.ui.locale).iso,
+  });
 
   // Numeric ids were the URL before slugs (/blog/5); see ProjectDetail.
   const legacy = post ? undefined : data.blog.find(p => p.id === slug);

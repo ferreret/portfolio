@@ -6,6 +6,8 @@ interface PageMetaOptions {
   skip?: boolean;
   /** Keep the page out of search indexes (e.g. the 404 view). */
   noindex?: boolean;
+  image?: string;
+  published?: string;
 }
 
 // During the build-time prerender there is no document to write to: the view's
@@ -23,22 +25,27 @@ export function usePageMeta(title?: string, description?: string, options?: Page
   // views rendering NotFound): child effects run before parent effects.
   const skip = options?.skip ?? false;
   const noindex = options?.noindex ?? false;
+  const image = options?.image;
+  const published = options?.published;
   const { pathname } = useLocation();
 
   const sink = useContext(MetaSinkContext);
-  if (sink && !skip) Object.assign(sink, { title, description, noindex });
+  if (sink && !skip) Object.assign(sink, { title, description, noindex, image, published });
 
   useEffect(() => {
     if (skip) return;
-    const meta = resolveMeta(pathname, { title, description, noindex });
+    const meta = resolveMeta(pathname, { title, description, noindex, image, published });
 
     document.title = meta.title;
     setContent('meta[name="description"]', meta.description);
     setContent('meta[property="og:title"]', meta.title);
     setContent('meta[property="og:description"]', meta.description);
+    setContent('meta[property="og:type"]', meta.type);
+    setContent('meta[property="og:image"]', meta.image);
     setContent('meta[property="og:url"]', meta.canonical);
     setContent('meta[name="twitter:title"]', meta.title);
     setContent('meta[name="twitter:description"]', meta.description);
+    setContent('meta[name="twitter:image"]', meta.image);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', meta.canonical);
 
     document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(link => link.remove());
@@ -57,5 +64,5 @@ export function usePageMeta(title?: string, description?: string, options?: Page
       robots.content = 'noindex';
       document.head.appendChild(robots);
     }
-  }, [title, description, skip, noindex, pathname]);
+  }, [title, description, skip, noindex, image, published, pathname]);
 }

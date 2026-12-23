@@ -76,6 +76,7 @@ export const clinicalIntakeVerifier: { en: ProjectItem; es: ProjectItem } = {
   en: {
     id: "7",
     slug: "clinical-intake-verifier",
+    shareImage: "/og/clinical-intake-verifier-en.jpg",
     title: "Clinical Intake Verifier",
     description: "AI-assisted intake of clinical lab requests, with a human in the loop: a vision model reads the scanned form, the lab's records check every field, and a technician verifies and approves instead of typing it in. When the model and the records disagree, the model does not win: the field turns red and a person decides.",
     tags: ["TypeScript", "Python", "Document AI", "Human-in-the-loop", "LLM Evaluation"],
@@ -113,6 +114,7 @@ export const clinicalIntakeVerifier: { en: ProjectItem; es: ProjectItem } = {
   es: {
     id: "7",
     slug: "clinical-intake-verifier",
+    shareImage: "/og/clinical-intake-verifier-es.jpg",
     title: "Clinical Intake Verifier",
     description: "Entrada de peticiones de laboratorio clínico asistida por IA, con una persona en el bucle: un modelo de visión lee el volante escaneado, los registros del laboratorio comprueban cada campo, y un técnico verifica y aprueba en vez de teclearlo. Cuando el modelo y los registros discrepan, no gana el modelo: el campo se pone en rojo y decide una persona.",
     tags: ["TypeScript", "Python", "IA documental", "Human-in-the-loop", "Evaluación de LLM"],

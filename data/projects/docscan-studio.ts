@@ -68,6 +68,7 @@ export const docscanStudio: { en: ProjectItem; es: ProjectItem } = {
   en: {
     id: "4",
     slug: "docscan-studio",
+    shareImage: "/og/docscan-studio-en.jpg",
     title: "DocScan Studio",
     description: "Cross-platform desktop application in Python for batch document capture: scanning, image processing, barcode reading, OCR and export document by document, through a composable pipeline. It reimplements a product that runs only on Windows and is in production in hospitals. Generative AI is used to configure applications, not to read the documents.",
     tags: ["Python", "PySide6", "OCR", "Generative AI"],
@@ -93,6 +94,7 @@ export const docscanStudio: { en: ProjectItem; es: ProjectItem } = {
   es: {
     id: "4",
     slug: "docscan-studio",
+    shareImage: "/og/docscan-studio-es.jpg",
     title: "DocScan Studio",
     description: "Aplicación de escritorio multiplataforma en Python para la captura masiva de documentos: escaneo, tratamiento de imagen, lectura de códigos de barras, OCR y exportación documento a documento, mediante un pipeline componible. Reimplementa un producto que solo funciona en Windows y está en producción en hospitales. La IA generativa se usa para configurar las aplicaciones, no para leer los documentos.",
     tags: ["Python", "PySide6", "OCR", "IA Generativa"],

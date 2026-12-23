@@ -31,7 +31,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ data }) => {
   const { slug } = useParams<{ slug: string }>();
   const toLocale = useLocalePath();
   const project = data.projects.find(p => p.slug === slug);
-  usePageMeta(project?.title, project?.description, { skip: !project });
+  usePageMeta(project?.title, project?.description, { skip: !project, image: project?.shareImage });
 
   // URLs used the numeric id before slugs (/projects/5). nginx redirects those
   // five in production; this covers the dev server and in-app navigation.

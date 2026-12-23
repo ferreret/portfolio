@@ -72,6 +72,7 @@ export const vetFrontDeskAgent: { en: ProjectItem; es: ProjectItem } = {
   en: {
     id: "6",
     slug: "vet-front-desk-agent",
+    shareImage: "/og/vet-front-desk-agent-en.jpg",
     title: "Vet Front Desk Agent",
     description: "A voice AI front desk for veterinary clinics: it answers the call, works out who is calling and which animals they have from an old practice-management system, answers from the clinic's own information, and books, moves or cancels appointments. Its main rule: reveal nothing to a caller it has not identified with enough evidence. The public browser demo is a reduced version of the full project.",
     tags: ["Python", "AI Agents", "Voice AI", "LLM Evaluation"],
@@ -100,6 +101,7 @@ export const vetFrontDeskAgent: { en: ProjectItem; es: ProjectItem } = {
   es: {
     id: "6",
     slug: "vet-front-desk-agent",
+    shareImage: "/og/vet-front-desk-agent-es.jpg",
     title: "Vet Front Desk Agent",
     description: "Centralita telefónica con IA para clínicas veterinarias: atiende la llamada por voz, averigua quién llama y qué animales tiene en un programa de gestión antiguo, responde con la información de la clínica y reserva, cambia o anula citas. Su regla principal: no revelar nada a quien no ha identificado con pruebas suficientes. La demo pública, por el navegador, es una versión reducida del proyecto completo.",
     tags: ["Python", "AI Agents", "IA de voz", "Evaluación de LLM"],

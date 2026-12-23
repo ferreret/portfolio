@@ -86,6 +86,7 @@ export const predictingBatchReactorReprocessing: { en: BlogPost; es: BlogPost } 
   en: {
     id: "5",
     slug: "predicting-batch-reactor-reprocessing",
+    shareImage: "/og/predicting-batch-reactor-reprocessing-en.jpg",
     title: "Predicting Reprocessing in an Industrial Batch Reactor with XGBoost",
     date: "2026-08-14",
     readTime: "6 min read",
@@ -97,6 +98,7 @@ export const predictingBatchReactorReprocessing: { en: BlogPost; es: BlogPost } 
   es: {
     id: "5",
     slug: "predicting-batch-reactor-reprocessing",
+    shareImage: "/og/predicting-batch-reactor-reprocessing-es.jpg",
     title: "Predecir reprocesados en un reactor industrial por lotes con XGBoost",
     date: "14-08-2026",
     readTime: "6 min de lectura",
