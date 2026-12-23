@@ -6,9 +6,12 @@
    files Google Fonts serves (SIL Open Font License 1.1), in fonts/. Each face is
    split by unicode-range as Google does, so a browser only fetches latin-ext
    when a page has such a character. Italics exist for Newsreader only (the CV);
-   Inter's are synthesised, as they were. Not preloaded on purpose: on a slow
-   connection the 177 kB of the two latin files delay the hero portrait (the
-   LCP) by about half a second and the swap still happens. */
+   Inter's are synthesised, as they were. Every heading of the site is Newsreader
+   at weight 600, so that weight has its own files, less than half the size: the
+   same variable font with the weight axis fixed (fonttools' instancer) and the
+   optical size kept. Not preloaded on purpose: on a slow connection, preloading
+   delayed the hero portrait (the LCP) by about half a second and the swap still
+   happened (measured when the two latin files were 177 kB; now 107). */
 @font-face {
   font-family: 'Inter';
   font-style: normal;
@@ -30,7 +33,26 @@
 @font-face {
   font-family: 'Newsreader';
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/newsreader-600-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/newsreader-600-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Bold: only the section headings of the CV. */
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 700;
   font-display: swap;
   src: url('./fonts/newsreader-latin-ext.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
@@ -39,7 +61,7 @@
 @font-face {
   font-family: 'Newsreader';
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 700;
   font-display: swap;
   src: url('./fonts/newsreader-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -323,6 +345,12 @@
   letter-spacing: -0.01em;
 }
 
+/* The typography plugin prints a backtick on each side of inline code. */
+.prose-custom code::before,
+.prose-custom code::after {
+  content: none;
+}
+
 /* Display face: slightly tight. In the base layer so tracking-* utilities still win. */
 @layer base {
   .font-serif {
@@ -330,18 +358,22 @@
   }
 }
 
-/* Editorial drop cap — first-letter treatment for About summary */
-.drop-cap::first-letter {
+/* Editorial drop cap for the About summary: its first letter, or a whole acronym ("AI").
+   Its box is a hair under two lines of the paragraph, so the third is not indented;
+   `top` then sets it on the baseline of the second. */
+.drop-cap {
   float: left;
   font-family: 'Newsreader', var(--serif-fallback), Georgia, serif;
   font-weight: 600;
   font-size: 3.6em;
-  line-height: 0.85;
-  padding: 0.08em 0.12em 0 0;
+  line-height: 0.89;
+  padding-right: 0.12em;
+  position: relative;
+  top: 0.1em;
   color: #337a59; /* accent-600 */
 }
 
-.dark .drop-cap::first-letter {
+.dark .drop-cap {
   color: #66ad87; /* accent-400 */
 }
 

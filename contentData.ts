@@ -94,6 +94,7 @@ const enContent: AppContent = {
     metaDescription: "AI & Software Engineer with 26+ years of experience. Specialized in AI Agents, LLM orchestration, and intelligent automation.",
     githubLanguagesTitle: "Top languages",
     githubGraphAlt: "GitHub contribution graph for the last year",
+    githubGraphAltRecent: "GitHub contribution graph for the last few months",
     githubLess: "Less",
     githubMore: "More",
     errorTitle: "Something went wrong",
@@ -204,7 +205,7 @@ const enContent: AppContent = {
   ],
   heroStats: [
     { value: "26+", label: "Years in tech" },
-    { value: "23+", label: "Years at Tecnomedia" },
+    { value: "24+", label: "Years at Tecnomedia" },
     { value: "2023", label: "Master in AI — IEBS" }
   ],
   // Newest first: the home page shows the first three as selected projects.
@@ -304,6 +305,7 @@ const esContent: AppContent = {
     metaDescription: "AI & Software Engineer con más de 26 años de experiencia. Especializado en Agentes de IA, orquestación de LLMs y automatización inteligente.",
     githubLanguagesTitle: "Lenguajes principales",
     githubGraphAlt: "Gráfico de contribuciones en GitHub del último año",
+    githubGraphAltRecent: "Gráfico de contribuciones en GitHub de los últimos meses",
     githubLess: "Menos",
     githubMore: "Más",
     errorTitle: "Algo ha fallado",
@@ -414,7 +416,7 @@ const esContent: AppContent = {
   ],
   heroStats: [
     { value: "26+", label: "Años en tecnología" },
-    { value: "23+", label: "Años en Tecnomedia" },
+    { value: "24+", label: "Años en Tecnomedia" },
     { value: "2023", label: "Máster en IA — IEBS" }
   ],
   // Newest first: the home page shows the first three as selected projects.

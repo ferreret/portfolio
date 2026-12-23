@@ -8,7 +8,7 @@
 //   dist/projects/<slug>/index.html      /projects/<slug>  … and so on
 //   dist/spa.html                        bare shell, for /cv (see nginx.conf)
 //   dist/404.html                        bare shell, served with a 404 status
-import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
+import { access, readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -31,6 +31,23 @@ function replaceOnce(html, pattern, replacement, what) {
 
 const metaTag = (attr, key, content) => `<meta ${attr}="${key}" content="${escapeAttr(content)}" />`;
 
+// What search engines read about an article, next to the Person of index.html.
+function articleData(meta) {
+  const author = { '@type': 'Person', name: 'Nicolás Barceló Lozano', url: `${SITE_URL}/` };
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: meta.headline,
+    description: meta.description,
+    image: meta.image,
+    datePublished: meta.published,
+    inLanguage: meta.language,
+    url: meta.canonical,
+    author,
+  };
+  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+}
+
 function withHead(shell, meta, extraHead = '') {
   let html = shell;
   html = replaceOnce(html, /<html lang="[^"]*">/, `<html lang="${meta.language}">`, '<html lang>');
@@ -38,13 +55,17 @@ function withHead(shell, meta, extraHead = '') {
   html = replaceOnce(html, /<meta name="description" content="[^"]*" \/>/, metaTag('name', 'description', meta.description), 'meta description');
   html = replaceOnce(html, /<meta property="og:title" content="[^"]*" \/>/, metaTag('property', 'og:title', meta.title), 'og:title');
   html = replaceOnce(html, /<meta property="og:description" content="[^"]*" \/>/, metaTag('property', 'og:description', meta.description), 'og:description');
+  html = replaceOnce(html, /<meta property="og:type" content="[^"]*" \/>/, metaTag('property', 'og:type', meta.type), 'og:type');
+  html = replaceOnce(html, /<meta property="og:image" content="[^"]*" \/>/, metaTag('property', 'og:image', meta.image), 'og:image');
   html = replaceOnce(html, /<meta property="og:url" content="[^"]*" \/>/, metaTag('property', 'og:url', meta.canonical), 'og:url');
   html = replaceOnce(html, /<meta name="twitter:title" content="[^"]*" \/>/, metaTag('name', 'twitter:title', meta.title), 'twitter:title');
   html = replaceOnce(html, /<meta name="twitter:description" content="[^"]*" \/>/, metaTag('name', 'twitter:description', meta.description), 'twitter:description');
+  html = replaceOnce(html, /<meta name="twitter:image" content="[^"]*" \/>/, metaTag('name', 'twitter:image', meta.image), 'twitter:image');
   html = replaceOnce(html, /<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${escapeAttr(meta.canonical)}" />`, 'canonical');
 
   const added = [
     ...meta.alternates.map(a => `<link rel="alternate" hreflang="${a.hreflang}" href="${escapeAttr(a.href)}" />`),
+    ...(meta.published ? [metaTag('property', 'article:published_time', meta.published), articleData(meta)] : []),
     ...(meta.noindex ? ['<meta name="robots" content="noindex" />'] : []),
     extraHead,
   ].filter(Boolean);
@@ -71,6 +92,21 @@ for (const page of sitePages) {
     const hints = html.match(/^(?:<link [^>]*>)+/)?.[0] ?? '';
     const markup = html.slice(hints.length);
     if (!markup.trim()) throw new Error(`prerender: ${localePath(page.path, language)} rendered empty`);
+
+    // A picture for link previews that does not exist would only show when sharing.
+    await access(resolve(dist, meta.image.slice(SITE_URL.length + 1))).catch(() => {
+      throw new Error(`prerender: ${localePath(page.path, language)} is shared with ${meta.image}, which does not exist`);
+    });
+
+    // The build does not make the narrower copies of an image (`npm run images`
+    // does): a missing one would be a broken image on some screens only.
+    for (const [, srcset] of html.matchAll(/srcset="([^"]*)"/gi)) {
+      for (const file of srcset.split(',').map(candidate => candidate.trim().split(' ')[0])) {
+        await access(resolve(dist, file.slice(1))).catch(() => {
+          throw new Error(`prerender: ${localePath(page.path, language)} offers ${file}, which does not exist. Run \`npm run images\`.`);
+        });
+      }
+    }
 
     const out = withHead(shell, meta, hints).replace(ROOT_SLOT, () => `<div id="root">${markup}</div>`);
     const url = localePath(page.path, language);

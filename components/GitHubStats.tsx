@@ -64,42 +64,66 @@ const weekdayLabel = (weekday: number, locale: string) =>
 
 const PANEL = 'p-6 rounded-xl bg-white dark:bg-warm-900 border border-warm-200 dark:border-warm-800';
 
+// The whole year is 53 columns: on a phone each would be 4px wide and the labels
+// unreadable, so narrow screens get the latest weeks at full size instead.
+const NARROW_WEEKS = 18;
+
+const latestWeeks = (calendar: ContributionCalendar, count: number): ContributionCalendar => {
+  const skipped = Math.max(0, calendar.weeks.length - count);
+  return { from: weekStart(calendar, skipped).toISOString().slice(0, 10), weeks: calendar.weeks.slice(skipped) };
+};
+
+const Heatmap: React.FC<{ calendar: ContributionCalendar; locale: string; label: string; className: string }> = ({ calendar, locale, label, className }) => (
+  <svg
+    viewBox={`0 0 ${LEFT + calendar.weeks.length * STEP} ${TOP + 7 * STEP}`}
+    role="img"
+    aria-label={label}
+    className={`w-full h-auto ${className}`}
+  >
+    {monthLabels(calendar, locale).map(month => (
+      <text key={month.week} x={LEFT + month.week * STEP} y={10} className={LABEL_CLASS}>{month.text}</text>
+    ))}
+    {LABELLED_WEEKDAYS.map(weekday => (
+      <text key={weekday} x={0} y={TOP + weekday * STEP + 9} className={LABEL_CLASS}>{weekdayLabel(weekday, locale)}</text>
+    ))}
+    {calendar.weeks.map((week, w) =>
+      week.split('').map((level, d) =>
+        level === '-' ? null : (
+          <rect
+            key={`${w}-${d}`}
+            x={LEFT + w * STEP}
+            y={TOP + d * STEP}
+            width={CELL}
+            height={CELL}
+            rx={2}
+            className={LEVEL_FILL[Number(level)] ?? LEVEL_FILL[0]}
+          />
+        ),
+      ),
+    )}
+  </svg>
+);
+
 export const GitHubContributionChart: React.FC<GitHubStatsProps> = ({ ui }) => {
   const { feed, status } = useActivityFeed();
   const calendar = feed?.contributions?.weeks?.length ? feed.contributions : null;
 
   // Hold the space while the feed loads; drop the card if there is nothing to draw.
-  if (status === 'loading') return <div className={`${PANEL} h-[10.5rem]`} aria-hidden="true" />;
+  // The boxes are those of the two graphs (18 and 53 weeks) and of the legend.
+  if (status === 'loading') {
+    return (
+      <div className={PANEL} aria-hidden="true">
+        <div className="max-w-sm sm:max-w-none aspect-[286/122] sm:aspect-[776/122]" />
+        <div className="mt-3 text-[11px]">&nbsp;</div>
+      </div>
+    );
+  }
   if (!calendar) return null;
-
-  const width = LEFT + calendar.weeks.length * STEP;
-  const height = TOP + 7 * STEP;
 
   return (
     <div className={PANEL}>
-      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={ui.githubGraphAlt} className="block w-full h-auto">
-        {monthLabels(calendar, ui.locale).map(label => (
-          <text key={label.week} x={LEFT + label.week * STEP} y={10} className={LABEL_CLASS}>{label.text}</text>
-        ))}
-        {LABELLED_WEEKDAYS.map(weekday => (
-          <text key={weekday} x={0} y={TOP + weekday * STEP + 9} className={LABEL_CLASS}>{weekdayLabel(weekday, ui.locale)}</text>
-        ))}
-        {calendar.weeks.map((week, w) =>
-          week.split('').map((level, d) =>
-            level === '-' ? null : (
-              <rect
-                key={`${w}-${d}`}
-                x={LEFT + w * STEP}
-                y={TOP + d * STEP}
-                width={CELL}
-                height={CELL}
-                rx={2}
-                className={LEVEL_FILL[Number(level)] ?? LEVEL_FILL[0]}
-              />
-            ),
-          ),
-        )}
-      </svg>
+      <Heatmap calendar={latestWeeks(calendar, NARROW_WEEKS)} locale={ui.locale} label={ui.githubGraphAltRecent} className="max-w-sm sm:hidden" />
+      <Heatmap calendar={calendar} locale={ui.locale} label={ui.githubGraphAlt} className="hidden sm:block" />
       <div className="flex items-center justify-end gap-1 mt-3 text-[11px] text-warm-500 dark:text-warm-400" aria-hidden="true">
         <span className="mr-1">{ui.githubLess}</span>
         {LEVEL_BG.map(bg => (

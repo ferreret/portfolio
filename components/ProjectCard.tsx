@@ -41,7 +41,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, ui, headingLe
             {project.title}
           </Link>
         </Heading>
-        <p className="text-warm-600 dark:text-warm-400 mb-5 flex-1 line-clamp-3 text-sm leading-relaxed">{project.description}</p>
+        <p className="text-warm-600 dark:text-warm-400 mb-5 line-clamp-3 text-sm leading-relaxed">{project.description}</p>
         <CardTags tags={project.tags} selectedTag={selectedTag} onTagClick={onTagClick} className="mt-auto" />
       </div>
     </article>

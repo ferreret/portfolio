@@ -36,9 +36,9 @@ export const PostCard: React.FC<PostCardProps> = ({ post, ui, headingLevel: Head
             {post.title}
           </Link>
         </Heading>
-        <p className="text-warm-600 dark:text-warm-400 mb-5 flex-1 line-clamp-3 text-sm leading-relaxed">{post.excerpt}</p>
-        <CardTags tags={post.tags} selectedTag={selectedTag} onTagClick={onTagClick} className="mb-5" />
-        <span className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-700 dark:text-accent-400 mt-auto">
+        <p className="text-warm-600 dark:text-warm-400 mb-5 line-clamp-3 text-sm leading-relaxed">{post.excerpt}</p>
+        <CardTags tags={post.tags} selectedTag={selectedTag} onTagClick={onTagClick} className="mt-auto mb-5" />
+        <span className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-700 dark:text-accent-400">
           {ui.readArticle} <ArrowRightIcon />
         </span>
       </div>

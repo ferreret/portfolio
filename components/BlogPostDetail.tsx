@@ -18,7 +18,11 @@ export const BlogPostDetail: React.FC<BlogPostDetailProps> = ({ data }) => {
   const { slug } = useParams<{ slug: string }>();
   const toLocale = useLocalePath();
   const post = data.blog.find(p => p.slug === slug);
-  usePageMeta(post?.title, post?.excerpt, { skip: !post });
+  usePageMeta(post?.title, post?.excerpt, {
+    skip: !post,
+    image: post?.shareImage,
+    published: post && formatPostDate(post.date, data.ui.locale).iso,
+  });
 
   // Numeric ids were the URL before slugs (/blog/5); see ProjectDetail.
   const legacy = post ? undefined : data.blog.find(p => p.id === slug);
@@ -48,7 +52,7 @@ export const BlogPostDetail: React.FC<BlogPostDetailProps> = ({ data }) => {
         </div>
         <h1 className="font-serif serif-title text-3xl md:text-5xl font-semibold text-warm-900 dark:text-warm-50 mb-6 leading-tight">{post.title}</h1>
         <div className="flex items-center gap-4 text-warm-500 dark:text-warm-400 border-b border-warm-100 dark:border-warm-800 pb-8">
-          <img src="/profile.webp" alt="" width={40} height={40} className="w-10 h-10 rounded-full object-cover" />
+          <img src="/profile-120.webp" alt="" width={40} height={40} className="w-10 h-10 rounded-full object-cover" />
           <div>
             <div className="font-medium text-warm-900 dark:text-warm-50 text-sm">{data.profile.name}</div>
             <div className="text-xs tabular-nums"><time dateTime={date.iso}>{date.label}</time> &middot; {post.readTime}</div>

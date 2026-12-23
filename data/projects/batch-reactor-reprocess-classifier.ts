@@ -4,9 +4,17 @@ const problemEn = `In an industrial batch-manufacturing plant, every production 
 
 const problemEs = `En una planta industrial de fabricación por lotes, cada orden de producción que se ejecuta en un reactor puede acabar con el producto final dentro de especificación — o fuera de ella, obligando a un reprocesado caro: horas de reactor perdidas, energía desperdiciada y, a veces, materia prima extra. En unos dos años de datos reales de producción (490 órdenes), el 32,9% de los lotes acabó necesitando reprocesado. La fórmula (42 componentes químicos), el reactor (500 / 1.000 / 3.000 kg de capacidad) y el tamaño del lote se conocían antes de cada ejecución — pero nadie podía anticipar qué combinaciones iban a fallar.`;
 
-const solutionEn = `A supervised classification pipeline evaluated four parallel hypotheses against the same target (will this batch need reprocessing?): formula proportions plus reactor fill level, absolute component quantities with per-component significance tests, reactor sensor time series alone, and sensors combined with the formula. The winning model — an XGBoost classifier over component proportions and fill level, tuned with GridSearch and with the decision threshold lowered from 0.5 to 0.4 to favour recall — reaches 86% accuracy on test data. Beyond the model, significance tests at 95% confidence produced 13 actionable business recommendations: reactor choice by batch size, ingredient limits per reactor, agitator and emulsifier speed windows. In 2026 the project was rescued from the thesis archive: dependencies re-pinned, the public demo hardened, and the Streamlit app dockerized and deployed on self-hosted infrastructure as a live demo.`;
+const solutionEn = `A supervised classification pipeline evaluated four parallel hypotheses against the same target (will this batch need reprocessing?): formula proportions plus reactor fill level, absolute component quantities with per-component significance tests, reactor sensor time series alone, and sensors combined with the formula. The winning model — an XGBoost classifier over component proportions and fill level, tuned with GridSearch and with the decision threshold lowered from 0.5 to 0.4 to favour recall — reaches 86% accuracy on test data.
 
-const solutionEs = `Un pipeline de clasificación supervisada evaluó cuatro hipótesis en paralelo contra el mismo objetivo (¿necesitará reprocesado este lote?): proporciones de la fórmula más grado de llenado del reactor, cantidades absolutas por componente con tests de significancia individuales, series temporales de los sensores del reactor por sí solas, y sensores combinados con la fórmula. El modelo ganador — un clasificador XGBoost sobre proporciones de componentes y grado de llenado, ajustado con GridSearch y con el umbral de decisión rebajado de 0,5 a 0,4 para favorecer el recall — alcanza un 86% de accuracy en test. Más allá del modelo, los tests de significancia al 95% de confianza produjeron 13 recomendaciones de negocio accionables: elección de reactor según el tamaño del lote, límites de ingredientes por reactor y ventanas de velocidad de agitador y emulsionador. En 2026 el proyecto se rescató del archivo del TFM: dependencias re-pinneadas, demo pública endurecida, y la app Streamlit dockerizada y desplegada en infraestructura self-hosted como demo viva.`;
+Beyond the model, significance tests at 95% confidence produced 13 actionable business recommendations: reactor choice by batch size, ingredient limits per reactor, agitator and emulsifier speed windows.
+
+In 2026 the project was rescued from the thesis archive: dependencies re-pinned, the public demo hardened, and the Streamlit app dockerized and deployed on self-hosted infrastructure as a live demo.`;
+
+const solutionEs = `Un pipeline de clasificación supervisada evaluó cuatro hipótesis en paralelo contra el mismo objetivo (¿necesitará reprocesado este lote?): proporciones de la fórmula más grado de llenado del reactor, cantidades absolutas por componente con tests de significancia individuales, series temporales de los sensores del reactor por sí solas, y sensores combinados con la fórmula. El modelo ganador — un clasificador XGBoost sobre proporciones de componentes y grado de llenado, ajustado con GridSearch y con el umbral de decisión rebajado de 0,5 a 0,4 para favorecer el recall — alcanza un 86% de accuracy en test.
+
+Más allá del modelo, los tests de significancia al 95% de confianza produjeron 13 recomendaciones de negocio accionables: elección de reactor según el tamaño del lote, límites de ingredientes por reactor y ventanas de velocidad de agitador y emulsionador.
+
+En 2026 el proyecto se rescató del archivo del TFM: dependencias re-pinneadas, demo pública endurecida, y la app Streamlit dockerizada y desplegada en infraestructura self-hosted como demo viva.`;
 
 const lessonsEn = [
   'Threshold tuning beats model swapping: lowering the decision threshold from 0.5 to 0.4 bought the recall that matters when a missed reprocess costs far more than a false alarm.',
@@ -54,6 +62,7 @@ export const batchReactorReprocessClassifier: { en: ProjectItem; es: ProjectItem
   en: {
     id: "5",
     slug: "batch-reactor-reprocess-classifier",
+    shareImage: "/og/batch-reactor-reprocess-classifier-en.jpg",
     title: "Batch Reactor Reprocess Classifier",
     description: "Machine-learning classifier that predicts, before a batch is run, the probability that an industrial reactor production order will end out of spec and need reprocessing. Born as my Master's Thesis (IEBS, 2023) and rescued in 2026 as a live, dockerized demo.",
     tags: ["Python", "XGBoost", "Machine Learning", "Streamlit"],
@@ -82,6 +91,7 @@ export const batchReactorReprocessClassifier: { en: ProjectItem; es: ProjectItem
   es: {
     id: "5",
     slug: "batch-reactor-reprocess-classifier",
+    shareImage: "/og/batch-reactor-reprocess-classifier-es.jpg",
     title: "Batch Reactor Reprocess Classifier",
     description: "Clasificador de machine learning que predice, antes de lanzar un lote, la probabilidad de que una orden de producción de un reactor industrial acabe fuera de especificación y necesite reprocesado. Nació como mi Trabajo Final de Máster (IEBS, 2023) y fue rescatado en 2026 como demo viva y dockerizada.",
     tags: ["Python", "XGBoost", "Machine Learning", "Streamlit"],
