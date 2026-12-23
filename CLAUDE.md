@@ -9,6 +9,7 @@ npm install       # Install dependencies
 npm run dev       # Start dev server at http://localhost:3000
 npm run build     # Production build (output: dist/): client bundle, then one prerendered HTML per page and language
 npm run preview   # Preview production build locally
+npm run images    # Write the narrower copies of the project captures (after adding or replacing one)
 ```
 
 There are no tests or linting configured.
@@ -24,7 +25,7 @@ Single-page portfolio app built with React 19 + TypeScript + Vite. Routing is ha
 - **Language lives in the URL**: English at the root, Spanish under `/es` (`/es/blog/about-me`). `lib/routes.ts` has the helpers (`languageOf`, `localePath`, `projectPath`, `postPath`). Components pass language-neutral paths (`/projects`) to `LocaleLink` / `LocaleNavLink` (`components/ui/LocaleLink.tsx`), which add the prefix — never use react-router's `Link` directly for in-site links.
 - **Slugs**: detail pages are `/projects/<slug>` and `/blog/<slug>`; the `slug` field equals the data file's name and is the same in both languages. The numeric `id` is internal (ordering, `relatedPostId`). The five pre-slug URLs (`/projects/5`…) are 301s in `nginx.conf`.
 - **Prerender**: `npm run build` ends with `scripts/prerender.mjs`, which renders every page in both languages (via `entry-server.tsx`) into `dist/<path>/index.html` with its own `<head>`, and writes `sitemap.xml`. The browser hydrates that HTML (`index.tsx`). `/cv` and unknown URLs get the bare shell (`spa.html`, `404.html`).
-- **One source for `<head>`**: `lib/seo.ts` (`resolveMeta`) feeds both the prerender and `usePageMeta`.
+- **One source for `<head>`**: `lib/seo.ts` (`resolveMeta`) feeds both the prerender and `usePageMeta`. The description is the item's `description`/`excerpt` cut after a whole sentence near 160 characters; articles also get `og:type` article and `BlogPosting` data (prerender only).
 - **First visit**: an inline script in `index.html` sends Spanish-speaking browsers from an English URL to its `/es` counterpart, unless the visitor chose English on the language switch (`localStorage.lang`).
 
 Anything rendered on first paint must come out the same in Node and in the browser, or hydration breaks: no `window`/`localStorage`/`Intl` in the first render (see `hooks/useTheme.ts` and `lib/formatDate.ts` for how the theme and dates deal with it). `index.tsx` logs `Hydration mismatch:` to the console when it happens. Don't put entrance animations that start at `opacity: 0` on page wrappers: they hide prerendered content and keep it out of LCP.
@@ -46,12 +47,13 @@ All TypeScript interfaces are in `types.ts` (`AppContent`, `ProjectItem`, `BlogP
 `ProjectItem` supports an extended schema for case studies (all fields optional):
 - `status`: `'production' | 'prototype' | 'archived' | 'in-development'`
 - `role`, `timeline`: short strings rendered in the project meta block
-- `problem`, `solution`: plain-text paragraphs (whitespace preserved)
+- `problem`, `solution`: plain-text paragraphs (whitespace preserved; a blank line starts a new one)
 - `businessMetrics`: `{ label, value }[]` — rendered as cards at the top
 - `video`: a YouTube video behind its own cover, rendered after the solution by `components/ui/ProjectVideo.tsx`; nothing is requested from YouTube until play is pressed
 - `architectureDiagram`: path to an image in `public/`
 - `techStack`: `{ category, items }[]`
 - `lessonsLearned`: `string[]`
+- `shareImage`: 1200×630 picture for link previews, one per language in `public/og/`; without it the page is shared with the site's own card
 - `content` (HTML string) remains as a fallback but prefer structured fields for new projects
 
 Section labels used by `ProjectDetail` are bilingual in `AppContent.ui.caseStudy`.
@@ -79,11 +81,15 @@ The `tsc-on-edit` hook (`.claude/hooks/tsc-on-edit.sh`) runs `tsc --noEmit` on e
 
 Tailwind CSS v4 via PostCSS (configured in `postcss.config.js` and `tailwind.config.ts`). Custom animations (`animate-fade-in-up`, `animate-fade-in`) are defined in `styles.css`. The `dark` class on `<html>` drives dark mode via Tailwind's `dark:` variant.
 
-Visual identity (phase 3 of the 2026-09-28 audit, direction "B"): the site takes after the share card, `public/og-image-v4.png`. The card is a static PNG with the name, title and home headline written in it: a new title, headline or palette means a new image under a new file name (PNGs are served as immutable for a year, so reusing the name would leave Cloudflare and social scrapers on the old one). Palette "Salvia" (2026-12, replacing amber): `accent` is a sage green — links and body-size text on light surfaces take `accent-700`, on dark `accent-400`; the greys (`warm`, a historical name) are cool with a touch of green, and `warm-500` is the lightest one for body text on light surfaces. Effects are sober: no glows, the captures face the reader on a dot grid, the hero photo is plain black and white. `prose-warm` (in `tailwind.config.ts`) is the typography plugin's stone theme on these greys. Display face is Newsreader (`font-serif`, weight 600); body is Inter. Both are served from the site itself: the files are in `fonts/` and the `@font-face` rules at the top of `styles.css` (Vite hashes them into `dist/assets`); nothing is loaded from Google Fonts. Until they arrive the text is set in system fonts scaled to take up the same room (the `… Fallback` faces in `styles.css`), so the swap does not move the page. Newsreader's width depends on its size: a page's `h1` takes `serif-title` next to `font-serif`, and the home hero `serif-hero`; a new heading size far from the existing ones needs its own face, measured as the comment there explains. The `night` / `cream` / `mint` colours are the share card's own palette, used only in the dark theme by the home hero (`HeroPortrait` draws the node graph around the photo) and the project covers (`.project-cover` / `.project-shot` in `styles.css`); in the light theme both follow the page. The hero's buttons use `buttonClass(variant, size, 'hero')`.
+Visual identity (phase 3 of the 2026-09-28 audit, direction "B"): the site takes after the share card, `public/og-image-v4.png`. The card is a static PNG with the name, title and home headline written in it: a new title, headline or palette means a new image under a new file name (PNGs are served as immutable for a year, so reusing the name would leave Cloudflare and social scrapers on the old one). Palette "Salvia" (2026-12, replacing amber): `accent` is a sage green — links and body-size text on light surfaces take `accent-700`, on dark `accent-400`; the greys (`warm`, a historical name) are cool with a touch of green, and `warm-500` is the lightest one for body text on light surfaces. Effects are sober: no glows, the captures face the reader on a dot grid, the hero photo is plain black and white. `prose-warm` (in `tailwind.config.ts`) is the typography plugin's stone theme on these greys. Display face is Newsreader (`font-serif`, weight 600, the only one its main files carry; 700 is a separate, heavier download used by the CV's headings); body is Inter. Both are served from the site itself: the files are in `fonts/` and the `@font-face` rules at the top of `styles.css` (Vite hashes them into `dist/assets`); nothing is loaded from Google Fonts. Until they arrive the text is set in system fonts scaled to take up the same room (the `… Fallback` faces in `styles.css`), so the swap does not move the page. Newsreader's width depends on its size: a page's `h1` takes `serif-title` next to `font-serif`, and the home hero `serif-hero`; a new heading size far from the existing ones needs its own face, measured as the comment there explains. The `night` / `cream` / `mint` colours are the share card's own palette, used only in the dark theme by the home hero (`HeroPortrait` draws the node graph around the photo) and the project covers (`.project-cover` / `.project-shot` in `styles.css`); in the light theme both follow the page. The hero's buttons use `buttonClass(variant, size, 'hero')`.
 
 The "Open source" heatmap and language bar are drawn from `public/activity.json` (`contributions`, `languages`), which `scripts/fetch-activity.mjs` refreshes every 6 hours; no third-party chart service.
 
 ### Static assets
+
+Images in `public/` are served as immutable for a year: a changed image needs a new file name. Project captures are `.webp` of 1440×900; `npm run images` (`scripts/image-variants.mjs`) writes the 720 and 1080px copies that `ProjectShot` offers in its `srcset` (`lib/images.ts`), to be committed with the capture. The build fails if a copy or a `shareImage` is missing. The `public/og/` pictures were rendered from HTML with a browser, in the style of the share card and with the item's title inside; there is no generator in the repo, so a new title needs a new picture.
+
+In article HTML, sections are `<h2>` and subsections `<h3>` (the title is the page's `<h1>`), lists carry no `list-inside`, and `<pre>` takes `tabindex="0"` so it can be scrolled with the keyboard.
 
 `/cv-en.pdf`, `/cv-es.pdf`, and `/profile.png` are served from the `public/` directory. The CV PDFs are generated by visiting `/cv` (English) and `/es/cv` (Spanish) in the browser (which render `components/CVView.tsx` from `data/cv/{en,es}.ts`) and printing each to PDF (Ctrl+P → Save as PDF, A4, "Background graphics" enabled). The `Download CV` button in `HomeView` links to `/cv-${language}.pdf`.
 

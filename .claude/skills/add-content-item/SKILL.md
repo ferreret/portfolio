@@ -136,7 +136,7 @@ export const __VAR_NAME__: { en: ProjectItem; es: ProjectItem } = {
     title: "__TITLE_EN__",
     description: "[TODO: descripción corta en inglés, ~1-2 frases]",
     tags: __TAGS__,
-    imageUrl: "/__SLUG__.png",
+    imageUrl: "/__SLUG__.webp",
     link: undefined,
     status: undefined,              // 'production' | 'prototype' | 'archived' | 'in-development'
     role: undefined,                // ej. "Lead architect", "Sole developer"
@@ -154,7 +154,7 @@ export const __VAR_NAME__: { en: ProjectItem; es: ProjectItem } = {
     title: "__TITLE_ES__",
     description: "[TODO: descripción corta en español, ~1-2 frases]",
     tags: __TAGS__,
-    imageUrl: "/__SLUG__.png",
+    imageUrl: "/__SLUG__.webp",
     link: undefined,
     status: undefined,
     role: undefined,
@@ -175,7 +175,7 @@ export const __VAR_NAME__: { en: ProjectItem; es: ProjectItem } = {
 import { BlogPost } from '../../types';
 
 const contentEn = `
-  <!-- TODO: contenido del post en inglés, formato HTML con tags <p>, <h3>, <ul>, etc. -->
+  <!-- TODO: contenido del post en inglés, formato HTML con tags <p>, <h2>, <h3>, <ul>, etc. -->
 `;
 
 const contentEs = `
@@ -213,4 +213,5 @@ export const __VAR_NAME__: { en: BlogPost; es: BlogPost } = {
 - Convertir `__TAGS__` correctamente:
   - Si el usuario dio `["Python", "OCR"]`: emite `["Python", "OCR"]`
   - Si no dio nada: emite `["[TODO: tag1]", "[TODO: tag2]"]` para que sea visible que falta rellenarlo
-- El `imageUrl` apunta a `/__SLUG__.png` que aún no existe; eso lo pone el usuario después en `public/`.
+- El `imageUrl` apunta a `/__SLUG__.webp` que aún no existe; eso lo pone el usuario después en `public/`, como captura `.webp` de 1440×900. Después hay que ejecutar `npm run images` y commitear las copias estrechas que escribe: sin ellas el build falla.
+- `shareImage` (imagen al compartir el enlace, 1200×630 en `public/og/`) es opcional: no lo pongas en el scaffolding; sin él se comparte la tarjeta general.
