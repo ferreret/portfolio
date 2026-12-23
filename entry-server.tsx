@@ -7,6 +7,7 @@ import App from './App';
 import { content } from './contentData';
 import { MetaSinkContext } from './hooks/usePageMeta';
 import { formatPostDate } from './lib/formatDate';
+import { llmsTxt as buildLlmsTxt } from './lib/llms';
 import { LANGUAGES, Language, SITE_URL, localePath, postPath, projectPath } from './lib/routes';
 import { PageMeta, ResolvedMeta, resolveMeta } from './lib/seo';
 
@@ -36,6 +37,9 @@ export function pages(): Page[] {
     { path: '/contact' },
   ];
 }
+
+/** What dist/llms.txt says. */
+export const llmsTxt = () => buildLlmsTxt(content.en);
 
 export async function render(path: string, language: Language): Promise<{ html: string; meta: ResolvedMeta }> {
   const url = localePath(path, language);
