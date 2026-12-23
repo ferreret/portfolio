@@ -18,9 +18,13 @@ const HIDDEN_TERMS = (process.env.ACTIVITY_HIDDEN_TERMS ?? '')
   .map((term) => term.trim().toLowerCase())
   .filter(Boolean);
 
-function isHidden(message) {
+// Commits left out one by one, by hash: for a message that is already public and
+// that no hidden term covers.
+const HIDDEN_COMMITS = new Set(['8c8a546dfd973b784a858017b53b228a11bea940']);
+
+function isHidden(hash, message) {
   const text = message.toLowerCase();
-  return HIDDEN_TERMS.some((term) => text.includes(term));
+  return HIDDEN_COMMITS.has(hash) || HIDDEN_TERMS.some((term) => text.includes(term));
 }
 
 const headers = { Accept: 'application/vnd.github+json' };
@@ -161,8 +165,8 @@ async function main() {
     try {
       const item = await enrich(group);
       // The log is public too: say which commit was left out, never why.
-      if (isHidden(item.latestMessage)) {
-        console.log(`Leaving out ${group.repo}@${group.latestHead.slice(0, 7)}: hidden term`);
+      if (isHidden(group.latestHead, item.latestMessage)) {
+        console.log(`Leaving out ${group.repo}@${group.latestHead.slice(0, 7)}: hidden`);
         continue;
       }
       items.push(item);
