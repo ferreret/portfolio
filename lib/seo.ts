@@ -5,7 +5,7 @@ import { LANGUAGES, Language, SITE_URL, languageOf, localePath, stripLanguage } 
 
 export const BASE_TITLE = 'Nicolás Barceló | AI & Software Engineer';
 export const BASE_DESCRIPTION =
-  'AI & Software Engineer with 27+ years of experience. Specialized in AI Agents, LLM orchestration, and intelligent automation.';
+  'AI & Software Engineer with 27+ years of experience. I build AI solutions that read documents, understand what they say and act on it.';
 
 export const BASE_IMAGE = '/og-image-v4.png';
 
