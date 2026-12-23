@@ -141,8 +141,18 @@ export interface ActivityFeed {
 }
 
 // CV content structure — richer than portfolio experience (categorized bullets).
-// Shares profile/education/certifications/skills from AppContent; only CV-specific
+// Shares profile/education/certifications from AppContent; only CV-specific
 // fields live here.
+export interface CVProject {
+  /** ProjectItem.slug: the CV takes the project's links from its data. */
+  slug: string;
+  name: string;
+  subtitle: string;
+  period: string;
+  bullets: string[];
+  tech: string;
+}
+
 export interface CVExperienceSection {
   title?: string;
   bullets: string[];
@@ -152,7 +162,6 @@ export interface CVExperienceItem {
   company: string;
   role: string;
   period: string;
-  location: string;
   sections: CVExperienceSection[];
 }
 
@@ -163,18 +172,20 @@ export interface CVSkillGroup {
 
 export interface CVContent {
   labels: {
-    summary: string;
+    projects: string;
+    skills: string;
     experience: string;
     education: string;
     certifications: string;
-    skills: string;
-    languages: string;
-    portfolio: string;
+    /** Link to the project's page: `demo` when it has one, `details` when not. */
+    demo: string;
+    details: string;
+    code: string;
   };
   summary: string[];
-  experience: CVExperienceItem[];
+  projects: CVProject[];
   skills: CVSkillGroup[];
-  languages: string;
+  experience: CVExperienceItem[];
 }
 
 // Wrapper for all content to enable easy switching
