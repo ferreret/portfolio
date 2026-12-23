@@ -114,7 +114,9 @@ const enContent: AppContent = {
       techStackTitle: "Tech stack",
       lessonsLearnedTitle: "Lessons learned",
       liveDemo: "Live demo",
-      viewCode: "View code"
+      viewCode: "View code",
+      playVideo: "Play video",
+      watchOnYouTube: "Watch on YouTube"
     }
   },
   profile: {
@@ -322,7 +324,9 @@ const esContent: AppContent = {
       techStackTitle: "Stack técnico",
       lessonsLearnedTitle: "Lecciones aprendidas",
       liveDemo: "Demo en vivo",
-      viewCode: "Ver código"
+      viewCode: "Ver código",
+      playVideo: "Reproducir vídeo",
+      watchOnYouTube: "Ver en YouTube"
     }
   },
   profile: {

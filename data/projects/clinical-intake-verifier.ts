@@ -8,6 +8,10 @@ const solutionEn = `The model is not the source of truth: it is one more source,
 
 const solutionEs = `El modelo no es la fuente de verdad: es una fuente más, y no la de mayor prioridad. Un modelo de visión (Gemini Flash en la nube, o Qwen en local, para que el documento no salga de la máquina) lee cada campo con su recuadro en la página. Un motor de fusión contrasta cada valor con los registros del propio laboratorio, un LIS simulado de pacientes, médicos y mutuas, y le pone un semáforo: verde si el documento y los registros coinciden o solo lo tienen los registros, naranja si solo lo dice el documento, rojo si discrepan o falta un campo obligatorio. Un color es una señal, nunca una aceptación: nada cuenta hasta que el técnico aprueba la petición, un acto explícito que registra quién, cuándo, y los valores y códigos exactos. Cada prueba pedida se asigna a los códigos del laboratorio a partir de lo que los técnicos aprobaron antes para esa mutua, y si no, de una búsqueda por trigramas en el catálogo; solo las líneas que siguen en rojo pasan a un modelo, que solo puede elegir entre los candidatos de la búsqueda. Por debajo está lo que lo convierte en ingeniería: un generador de peticiones sintéticas que sabe lo que ha dibujado, así que cada documento trae su verdad de referencia, y un harness que mide cada cambio contra ella. La CI regenera las 200 peticiones, puntúa las lecturas grabadas de los dos modelos y falla si alguna medida cae por debajo de su suelo.`;
 
+const videoTextEn = `The verifier can also be worked by talking to it, inside Claude Code and with its panel on screen. In the video, the technician asks for the pending forms, decides which phone number stands when the form and the records disagree, corrects a number and adds a test, all by voice. Claude applies the changes, explains why something is red and leaves in the log who dictated them. What it cannot do is approve: none of its tools approves or rejects a request, and a test checks it. That is still a button the person presses.`;
+
+const videoTextEs = `El verificador también se maneja hablando, dentro de Claude Code y con su panel en pantalla. En el vídeo, el técnico pide los volantes pendientes, decide qué teléfono vale cuando el volante y los registros no coinciden, corrige un número y añade una prueba, todo de viva voz. Claude aplica los cambios, explica por qué algo está en rojo y deja en el registro quién lo dictó. Lo que no puede hacer es aprobar: ninguna de sus herramientas aprueba ni rechaza una petición, y un test lo comprueba. Eso sigue siendo un botón que pulsa la persona.`;
+
 const lessonsEn = [
   'The harness came before the screen: without per-field metrics there is no way to know whether a prompt change helped or hurt, so the evaluation was built before the verification UI, and every change since has been measured by the same harness against the synthetic ground truth.',
   "A small gain can be the thresholds fitting the data: mixing local embeddings into the test search seemed to gain a point of coverage, but with thresholds chosen on one half and measured on the other the gain was gone, and end to end embeddings alone doubled the technician's work (4.8% of lines against 2.2%). They stay as measuring tooling, not in the product.",
@@ -69,9 +73,19 @@ export const clinicalIntakeVerifier: { en: ProjectItem; es: ProjectItem } = {
     repoUrl: "https://github.com/ferreret/clinical-intake-verifier",
     status: 'prototype',
     role: 'Design, development and evaluation',
-    timeline: 'September to November 2026',
+    timeline: 'September to December 2026',
     problem: problemEn,
     solution: solutionEn,
+    video: {
+      youtubeId: 'BKX-gqBw0nM',
+      poster: '/clinical-intake-verifier-voice.webp',
+      title: 'Verifying by voice',
+      text: videoTextEn,
+      note: 'Edited from an 8-minute session. Synthetic data. Audio in Spanish, with English subtitles.',
+      link: { label: 'How it is built', href: 'https://github.com/ferreret/clinical-intake-verifier/blob/main/docs/claude-panel.md' },
+      captions: 'en',
+      playEvent: 'play-verifier-voice-video',
+    },
     businessMetrics: [
       { label: 'Documents linked to the wrong patient', value: '0' },
       { label: 'Reading errors shown green', value: '0' },
@@ -96,9 +110,18 @@ export const clinicalIntakeVerifier: { en: ProjectItem; es: ProjectItem } = {
     repoUrl: "https://github.com/ferreret/clinical-intake-verifier",
     status: 'prototype',
     role: 'Diseño, desarrollo y evaluación',
-    timeline: 'De septiembre a noviembre de 2026',
+    timeline: 'De septiembre a diciembre de 2026',
     problem: problemEs,
     solution: solutionEs,
+    video: {
+      youtubeId: 'BKX-gqBw0nM',
+      poster: '/clinical-intake-verifier-voice.webp',
+      title: 'Verificar hablando',
+      text: videoTextEs,
+      note: 'Montaje de una sesión de 8 minutos. Datos sintéticos. Audio en español, con subtítulos en inglés.',
+      link: { label: 'Cómo está hecho', href: 'https://github.com/ferreret/clinical-intake-verifier/blob/main/docs/claude-panel.md' },
+      playEvent: 'play-verifier-voice-video',
+    },
     businessMetrics: [
       { label: 'Documentos asignados al paciente equivocado', value: '0' },
       { label: 'Errores de lectura mostrados en verde', value: '0' },

@@ -23,6 +23,21 @@ export interface TechStackGroup {
   items: string[];
 }
 
+export interface ProjectVideoInfo {
+  youtubeId: string;
+  /** Path to a 16:9 cover in `public/`: nothing is asked of YouTube until play is pressed. */
+  poster: string;
+  title: string;
+  text: string;
+  /** Small print under the video. */
+  note: string;
+  link?: { label: string; href: string };
+  /** Language of the subtitles to start with, for a video not spoken in the page's language. */
+  captions?: string;
+  /** Umami event sent when play is pressed. */
+  playEvent?: string;
+}
+
 export interface ProjectItem {
   id: string;
   /** URL segment: /projects/<slug>. Same in both languages; matches the data file's name. */
@@ -40,6 +55,8 @@ export interface ProjectItem {
   status?: ProjectStatus;
   problem?: string;
   solution?: string;
+  /** Rendered right after the solution. */
+  video?: ProjectVideoInfo;
   businessMetrics?: BusinessMetric[];
   architectureDiagram?: string;
   techStack?: TechStackGroup[];
@@ -267,6 +284,8 @@ export interface AppContent {
       lessonsLearnedTitle: string;
       liveDemo: string;
       viewCode: string;
+      playVideo: string;
+      watchOnYouTube: string;
     };
   };
 }

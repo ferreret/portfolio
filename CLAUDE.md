@@ -48,6 +48,7 @@ All TypeScript interfaces are in `types.ts` (`AppContent`, `ProjectItem`, `BlogP
 - `role`, `timeline`: short strings rendered in the project meta block
 - `problem`, `solution`: plain-text paragraphs (whitespace preserved)
 - `businessMetrics`: `{ label, value }[]` — rendered as cards at the top
+- `video`: a YouTube video behind its own cover, rendered after the solution by `components/ui/ProjectVideo.tsx`; nothing is requested from YouTube until play is pressed
 - `architectureDiagram`: path to an image in `public/`
 - `techStack`: `{ category, items }[]`
 - `lessonsLearned`: `string[]`

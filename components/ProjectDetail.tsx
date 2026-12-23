@@ -8,6 +8,7 @@ import { NotFound } from './NotFound';
 import { DetailFooter, DetailLink, nextItem } from './DetailFooter';
 import { PageShell } from './ui/PageShell';
 import { ProjectShot } from './ui/ProjectShot';
+import { ProjectVideo } from './ui/ProjectVideo';
 import { buttonClass } from './ui/button';
 import { getProjectLinks } from '@/lib/projectLinks';
 import { postPath, projectPath } from '@/lib/routes';
@@ -158,6 +159,9 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ data }) => {
           <p className="text-lg text-warm-600 dark:text-warm-300 leading-relaxed whitespace-pre-line">{project.solution}</p>
         </section>
       )}
+
+      {/* Keyed by URL: another project, or this one in the other language, starts on the cover. */}
+      {project.video && <ProjectVideo key={toLocale(projectPath(project))} video={project.video} labels={cs} />}
 
       {project.architectureDiagram && (
         <section className="mb-10">
