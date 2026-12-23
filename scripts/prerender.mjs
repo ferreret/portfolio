@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 // Last step of `npm run build`: turns the SPA shell in dist/ into one static
 // HTML file per page and language, each with its content already rendered and
-// its own <head>, and writes the sitemap. The browser then hydrates that HTML.
+// its own <head>, and writes the sitemap and llms.txt. The browser then hydrates
+// that HTML.
 //
 //   dist/index.html                      /            (English)
 //   dist/es/index.html                   /es          (Spanish)
 //   dist/projects/<slug>/index.html      /projects/<slug>  … and so on
 //   dist/spa.html                        bare shell, for /cv (see nginx.conf)
 //   dist/404.html                        bare shell, served with a 404 status
-import { access, readFile, writeFile, mkdir, rm } from 'node:fs/promises';
+import { access, readFile, stat, writeFile, mkdir, rm } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -17,7 +18,7 @@ const dist = resolve(root, 'dist');
 const ssrDir = resolve(root, 'dist-ssr');
 const ROOT_SLOT = '<div id="root"></div>';
 
-const { pages, render, SITE_URL, LANGUAGES, localePath } = await import(pathToFileURL(resolve(ssrDir, 'entry-server.js')).href);
+const { pages, render, llmsTxt, SITE_URL, LANGUAGES, localePath } = await import(pathToFileURL(resolve(ssrDir, 'entry-server.js')).href);
 
 const escapeAttr = (value) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const escapeText = (value) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -138,5 +139,20 @@ const sitemap = [
 ].join('\n');
 await write(resolve(dist, 'sitemap.xml'), sitemap);
 
+// llms.txt, the site's summary for AI assistants (lib/llms.ts). Every link to the
+// site itself has to lead to a prerendered page or to a file in dist/.
+const llms = llmsTxt();
+const pagePaths = new Set(sitePages.flatMap(page => LANGUAGES.map(language => localePath(page.path, language))));
+for (const [match] of llms.matchAll(/https?:\/\/[^\s()<>]+/g)) {
+  const link = match.replace(/[.,;:]+$/, '');
+  if (link !== SITE_URL && !link.startsWith(`${SITE_URL}/`)) continue;
+  const path = link.slice(SITE_URL.length) || '/';
+  const isFile = () => stat(resolve(dist, path.slice(1))).then(found => found.isFile(), () => false);
+  if (!pagePaths.has(path) && !(await isFile())) {
+    throw new Error(`prerender: llms.txt links to ${link}, which is neither a page nor a file in dist/`);
+  }
+}
+await write(resolve(dist, 'llms.txt'), llms);
+
 await rm(ssrDir, { recursive: true, force: true });
-console.log(`Prerendered ${count} pages (${sitePages.length} × ${LANGUAGES.length} languages) and sitemap.xml`);
+console.log(`Prerendered ${count} pages (${sitePages.length} × ${LANGUAGES.length} languages), sitemap.xml and llms.txt`);
