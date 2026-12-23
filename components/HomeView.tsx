@@ -36,6 +36,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ data, language }) => {
   const cvHref = `/cv-${language}.pdf`;
   const featuredProjects = data.projects.slice(0, 3);
   const latestPosts = data.blog.slice(0, 3);
+  const dropCap = data.profile.summary.match(/^\p{Lu}{2,3}\b|^./u)?.[0] ?? '';
 
   return (
     <div>
@@ -107,8 +108,9 @@ export const HomeView: React.FC<HomeViewProps> = ({ data, language }) => {
         <div className="max-w-6xl mx-auto px-6 lg:px-8">
           <div className="max-w-3xl mx-auto mb-12">
             <h2 className="font-serif text-3xl md:text-4xl font-semibold text-warm-900 dark:text-warm-50 mb-6 text-center">{data.ui.experienceTitle}</h2>
-            <p className="drop-cap text-warm-600 dark:text-warm-400 text-lg leading-relaxed">
-              {data.profile.summary}
+            <p className="text-warm-600 dark:text-warm-400 text-lg leading-relaxed">
+              <span className="drop-cap">{dropCap}</span>
+              {data.profile.summary.slice(dropCap.length)}
             </p>
           </div>
 

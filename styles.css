@@ -345,6 +345,12 @@
   letter-spacing: -0.01em;
 }
 
+/* The typography plugin prints a backtick on each side of inline code. */
+.prose-custom code::before,
+.prose-custom code::after {
+  content: none;
+}
+
 /* Display face: slightly tight. In the base layer so tracking-* utilities still win. */
 @layer base {
   .font-serif {
@@ -352,18 +358,22 @@
   }
 }
 
-/* Editorial drop cap — first-letter treatment for About summary */
-.drop-cap::first-letter {
+/* Editorial drop cap for the About summary: its first letter, or a whole acronym ("AI").
+   Its box is a hair under two lines of the paragraph, so the third is not indented;
+   `top` then sets it on the baseline of the second. */
+.drop-cap {
   float: left;
   font-family: 'Newsreader', var(--serif-fallback), Georgia, serif;
   font-weight: 600;
   font-size: 3.6em;
-  line-height: 0.85;
-  padding: 0.08em 0.12em 0 0;
+  line-height: 0.89;
+  padding-right: 0.12em;
+  position: relative;
+  top: 0.1em;
   color: #337a59; /* accent-600 */
 }
 
-.dark .drop-cap::first-letter {
+.dark .drop-cap {
   color: #66ad87; /* accent-400 */
 }
 
