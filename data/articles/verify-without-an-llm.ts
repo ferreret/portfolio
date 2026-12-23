@@ -1,7 +1,7 @@
 import { BlogPost } from '../../types';
 
 const contentEn = `
-      <img src="/verify-without-an-llm.webp" alt="Pixel-art cross-section of a cavern below an 1888 records office: an archivist at his desk at the top, glowing branching paths through the tunnels, a few of them ending in dead ends marked with a red X, and a group of explorers with torches at a fork" width="1086" height="1448" loading="lazy" class="rounded-lg mb-6 mx-auto max-w-md" />
+      <img src="/verify-without-an-llm-900.webp" srcset="/verify-without-an-llm-480.webp 480w, /verify-without-an-llm-720.webp 720w, /verify-without-an-llm-900.webp 900w" sizes="(min-width: 496px) 448px, calc(100vw - 48px)" alt="Pixel-art cross-section of a cavern below an 1888 records office: an archivist at his desk at the top, glowing branching paths through the tunnels, a few of them ending in dead ends marked with a red X, and a group of explorers with torches at a fork" width="1086" height="1448" loading="lazy" class="rounded-lg mb-6 mx-auto max-w-md" />
       <p class="mb-4">This summer I started building a game that I have since shelved. One piece of it did get finished, and I think it is worth telling: a program that reviews the game's adventures before anyone plays them and finds their design flaws without asking an AI anything. The game used an LLM to narrate, yet almost everything that could go wrong could be checked with ordinary code. That is what this article is about.</p>
 
       <h3 class="text-xl font-bold mb-2 mt-6">What the game was</h3>
@@ -68,7 +68,7 @@ const contentEn = `
 `;
 
 const contentEs = `
-      <img src="/verify-without-an-llm.webp" alt="Corte en pixel art de una caverna bajo un registro de 1888: un archivero en su mesa arriba, caminos luminosos que se ramifican por los túneles, algunos sin salida marcados con una X roja, y un grupo de exploradores con antorchas ante una bifurcación" width="1086" height="1448" loading="lazy" class="rounded-lg mb-6 mx-auto max-w-md" />
+      <img src="/verify-without-an-llm-900.webp" srcset="/verify-without-an-llm-480.webp 480w, /verify-without-an-llm-720.webp 720w, /verify-without-an-llm-900.webp 900w" sizes="(min-width: 496px) 448px, calc(100vw - 48px)" alt="Corte en pixel art de una caverna bajo un registro de 1888: un archivero en su mesa arriba, caminos luminosos que se ramifican por los túneles, algunos sin salida marcados con una X roja, y un grupo de exploradores con antorchas ante una bifurcación" width="1086" height="1448" loading="lazy" class="rounded-lg mb-6 mx-auto max-w-md" />
       <p class="mb-4">Este verano empecé a construir un juego que al final he archivado. Una pieza sí quedó terminada, y creo que merece la pena contarla: un programa que revisa las aventuras del juego antes de que nadie las juegue y encuentra sus fallos de diseño sin preguntarle nada a una inteligencia artificial. El juego usaba un LLM para narrar, pero casi todo lo que podía salir mal se podía comprobar con código normal. De eso va este artículo.</p>
 
       <h3 class="text-xl font-bold mb-2 mt-6">De qué iba el juego</h3>

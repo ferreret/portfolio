@@ -1,4 +1,5 @@
 import React from 'react';
+import { CAPTURE_HEIGHT, CAPTURE_WIDTH, captureSrcSet } from '@/lib/images';
 
 interface ProjectShotProps {
   src?: string;
@@ -22,7 +23,16 @@ export const ProjectShot: React.FC<ProjectShotProps> = ({ src, alt = '', variant
           <span className={dot} />
           <span className={dot} />
         </div>
-        <img src={src} alt={alt} loading={card ? 'lazy' : undefined} className="block w-full h-auto" />
+        <img
+          src={src}
+          srcSet={captureSrcSet(src)}
+          sizes={card ? '(min-width: 1024px) 24rem, (min-width: 768px) 40vw, 80vw' : '(min-width: 768px) 632px, calc(100vw - 80px)'}
+          width={CAPTURE_WIDTH}
+          height={CAPTURE_HEIGHT}
+          alt={alt}
+          loading={card ? 'lazy' : undefined}
+          className="block w-full h-auto"
+        />
       </div>
     </div>
   );

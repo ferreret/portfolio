@@ -8,7 +8,7 @@
 //   dist/projects/<slug>/index.html      /projects/<slug>  … and so on
 //   dist/spa.html                        bare shell, for /cv (see nginx.conf)
 //   dist/404.html                        bare shell, served with a 404 status
-import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
+import { access, readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -71,6 +71,16 @@ for (const page of sitePages) {
     const hints = html.match(/^(?:<link [^>]*>)+/)?.[0] ?? '';
     const markup = html.slice(hints.length);
     if (!markup.trim()) throw new Error(`prerender: ${localePath(page.path, language)} rendered empty`);
+
+    // The build does not make the narrower copies of an image (`npm run images`
+    // does): a missing one would be a broken image on some screens only.
+    for (const [, srcset] of html.matchAll(/srcset="([^"]*)"/gi)) {
+      for (const file of srcset.split(',').map(candidate => candidate.trim().split(' ')[0])) {
+        await access(resolve(dist, file.slice(1))).catch(() => {
+          throw new Error(`prerender: ${localePath(page.path, language)} offers ${file}, which does not exist. Run \`npm run images\`.`);
+        });
+      }
+    }
 
     const out = withHead(shell, meta, hints).replace(ROOT_SLOT, () => `<div id="root">${markup}</div>`);
     const url = localePath(page.path, language);
