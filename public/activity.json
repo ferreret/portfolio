@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T22:47:49.988Z",
+  "generatedAt": "2026-12-23T05:02:54.558Z",
   "user": "ferreret",
   "items": [
     {
@@ -28,15 +28,6 @@
       "latestCommitUrl": "https://github.com/ferreret/clinical-intake-verifier/commit/d491b89cf3d60232b26bde167c080f0b77ffdcd8",
       "pushCount": 1,
       "latestAt": "2026-12-09T09:45:41Z"
-    },
-    {
-      "repo": "ferreret/docscan",
-      "repoShort": "docscan",
-      "repoUrl": "https://github.com/ferreret/docscan",
-      "latestMessage": "Merge main en el PR #22: conserva los textos del #21 y del #23",
-      "latestCommitUrl": "https://github.com/ferreret/docscan/commit/0a51340352b43b5f958887bf056ee81c86f1caaf",
-      "pushCount": 3,
-      "latestAt": "2026-12-01T14:33:51Z"
     }
   ],
   "languages": [
@@ -126,7 +117,7 @@
       "1344331",
       "1323411",
       "1112111",
-      "111----"
+      "1111---"
     ]
   }
 }
